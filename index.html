@@ -98,6 +98,11 @@ main.night{background:radial-gradient(ellipse at 50% 50%,#1c2152,#0a0b22 75%)}
 .gl.o.s{font-size:15px}
 .lbl{position:absolute;left:0;top:0;color:#fff;font-weight:800;font-size:16px;white-space:nowrap;text-shadow:0 0 4px #0a0b22,0 0 4px #0a0b22,0 2px 2px #0a0b22;pointer-events:auto;cursor:pointer;padding:2px 6px;will-change:transform}
 .nolabels .lbl{display:none}
+.lbl.far{font-size:16px;background:rgba(20,24,60,.75)!important;border-radius:999px;padding:2px 12px}.lbl.you{background:#ef3b3b;border-radius:999px;padding:2px 12px;text-shadow:none;font-size:16px}
+.flag.gal{background:#0a0b22;object-fit:contain}
+.lbl.dw i{font-style:normal;font-size:11px;background:#9b5de5;color:#fff;border-radius:999px;padding:0 6px;margin-left:5px;vertical-align:2px;text-shadow:none}
+.fact.dwn{background:light-dark(#efe4ff,#33285a)}
+.row.dwr{background:light-dark(#e6d8ff,#3b2f66)}
 .spd{position:absolute;left:12px;bottom:12px;display:flex;gap:10px;z-index:3;flex-wrap:wrap}
 .card{width:380px;position:absolute;right:0;top:0;bottom:0;box-shadow:-10px 0 30px rgba(0,0,0,.25);background:var(--card);border-left:6px solid var(--acc);padding:18px 20px 24px;overflow-y:auto;display:none;z-index:6}
 .card.on{display:block;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
@@ -169,7 +174,11 @@ main.night{background:radial-gradient(ellipse at 50% 50%,#1c2152,#0a0b22 75%)}
  </section>
  <section class="view" id="space" aria-label="Hệ Mặt Trời">
   <div class="labels" id="labels"></div>
+  <div class="hint" id="shint" style="opacity:0"></div>
   <div class="quick">
+   <button class="pill on" id="z0">☀️ <span>Hệ Mặt Trời</span></button>
+   <button class="pill" id="z1">🌌 <span>Ngân Hà</span></button>
+   <button class="pill" id="z2">🔭 <span>Vũ trụ</span></button>
    <button class="pill on" id="b-names">🏷️ <span data-t="names">Tên</span></button>
   </div>
   <div class="spd">
@@ -208,10 +217,10 @@ const wide=()=>innerWidth>760;
 /* ---------- hai ngôn ngữ ---------- */
 const T={vi:{title:'Bé khám phá thế giới',tmap:'Các nước',tspace:'Hệ Mặt Trời',vn:'Việt Nam',rand:'Nước bất kỳ',names:'Tên',pause:'Dừng',slow:'Chậm',fast:'Nhanh',home:'Xem hết',
  hint:'👆 Kéo để xoay, chạm vào một nước nhé!',tback:'Quả địa cầu',goTown:'🏡 Vào làng của bé chơi',find:'Tìm nước',ph:'Gõ tên nước…',all:'Tất cả',none:'Không tìm thấy nước nào 😅',say:'🔊 Nghe đọc',cap:'Thủ đô',pop:'Dân số',cont:'Ở châu lục',note:'Dân số là số làm tròn, chỉ để bé hình dung.',flag:'Cờ',
- order:'Thứ tự tính từ Mặt Trời',size:'To hay nhỏ?',year:'Đi hết một vòng quanh Mặt Trời',moons:'Số mặt trăng',hot:'Nóng thế nào?',hotv:'Nóng hơn mọi thứ trên Trái Đất',capSay:'Thủ đô là ',planet:'Hành tinh ',fromSun:' tính từ Mặt Trời. '},
+ order:'Thứ tự tính từ Mặt Trời',kind:'Loại',dwarf:'Hành tinh lùn',dws:'lùn',where:'Ở đâu?',dwSay:'Đây là một hành tinh lùn.',moonNote:'Số mặt trăng đã biết, theo danh sách năm 2026. Các nhà khoa học vẫn đang tìm thêm.',dnote:'Hành tinh lùn cũng tròn và quay quanh Mặt Trời giống hành tinh, nhưng nhỏ hơn nhiều và phải chia đường bay với rất nhiều thiên thể nhỏ khác.',size:'To hay nhỏ?',year:'Đi hết một vòng quanh Mặt Trời',moons:'Số mặt trăng',hot:'Nóng thế nào?',hotv:'Nóng hơn mọi thứ trên Trái Đất',capSay:'Thủ đô là ',planet:'Hành tinh ',fromSun:' tính từ Mặt Trời. '},
  en:{title:'Little Explorer',tmap:'Countries',tspace:'Solar System',vn:'Vietnam',rand:'Surprise me',names:'Names',pause:'Stop',slow:'Slow',fast:'Fast',home:'See all',
  hint:'👆 Drag to spin, tap a country!',tback:'Globe',goTown:'🏡 Visit the little village',find:'Find',ph:'Type a country…',all:'All',none:'No country found 😅',say:'🔊 Read aloud',cap:'Capital city',pop:'People',cont:'Continent',note:'Numbers are rounded, just to give an idea.',flag:'Flag of',
- order:'Order from the Sun',size:'Big or small?',year:'One trip around the Sun',moons:'Number of moons',hot:'How hot?',hotv:'Hotter than anything on Earth',capSay:'The capital city is ',planet:'Planet number ',fromSun:' from the Sun. '}};
+ order:'Order from the Sun',kind:'Type',dwarf:'Dwarf planet',dws:'dwarf',where:'Where?',dwSay:'This is a dwarf planet.',moonNote:'Known moons as listed in 2026. Scientists are still finding more.',dnote:'A dwarf planet is round and goes around the Sun like a planet, but it is much smaller and shares its path with lots of other small objects.',size:'Big or small?',year:'One trip around the Sun',moons:'Number of moons',hot:'How hot?',hotv:'Hotter than anything on Earth',capSay:'The capital city is ',planet:'Planet number ',fromSun:' from the Sun. '}};
 let LANG='vi';try{if(localStorage.getItem('lang')==='en')LANG='en'}catch(e){}
 const tr=k=>T[LANG][k];
 let lastCard=null;
@@ -232,7 +241,7 @@ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));
 const maxTex=R.capabilities.maxTextureSize;
 let mode='map',W=1,H=1;
-const cam=new THREE.PerspectiveCamera(40,1,.05,500);
+const cam=new THREE.PerspectiveCamera(40,1,.05,5000);
 function shift(){/* dời tâm hình sang chỗ trống khi thẻ thông tin mở */
  const open=card.classList.contains('on');const ox=open&&wide()?190:0,oy=open&&!wide()?H*.27:0;
  cam.setViewOffset(W,H,ox,oy,W,H);cam.updateProjectionMatrix()}
@@ -403,23 +412,38 @@ const P=[
   t:'Trái Đất là nhà của chúng ta. Có biển xanh, cây cối, con vật và có cả bé nữa!',e:'🏡'},
  {id:'ma',n:'Sao Hỏa',r:.6,o:13.4,T:687,c:['#ffb08a','#e2572b','#8e2a10'],pos:'Thứ 4',size:'Bằng một nửa Trái Đất',year:'687 ngày',moons:'2',
   t:'Sao Hỏa là "hành tinh đỏ". Có xe robot đang chạy trên Sao Hỏa để khám phá.',e:'🤖'},
- {id:'ju',n:'Sao Mộc',r:1.7,o:18.5,T:4333,c:['#fbe3c4','#d9a36b','#9a5f2e'],bands:1,pos:'Thứ 5',size:'To gấp 11 lần Trái Đất (to nhất)',year:'12 năm',moons:'Hơn 90',
+ {id:'ju',n:'Sao Mộc',r:1.7,o:18.5,T:4333,c:['#fbe3c4','#d9a36b','#9a5f2e'],bands:1,pos:'Thứ 5',size:'To gấp 11 lần Trái Đất (to nhất)',year:'12 năm',moons:'115',
   t:'Sao Mộc là hành tinh to nhất. Chấm đỏ trên Sao Mộc là một cơn bão còn to hơn cả Trái Đất!',e:'🌪️'},
- {id:'sa',n:'Sao Thổ',r:1.4,o:24,T:10759,c:['#fff3c4','#e8c879','#a47f2f'],rings:1,pos:'Thứ 6',size:'To gấp 9 lần Trái Đất',year:'29 năm',moons:'Hơn 270',
+ {id:'sa',n:'Sao Thổ',r:1.4,o:24,T:10759,c:['#fff3c4','#e8c879','#a47f2f'],rings:1,pos:'Thứ 6',size:'To gấp 9 lần Trái Đất',year:'29 năm',moons:'293',
   t:'Sao Thổ có những vòng nhẫn rất đẹp làm từ đá và băng. Sao Thổ nhẹ đến mức có thể nổi trên nước!',e:'💍'},
- {id:'ur',n:'Sao Thiên Vương',r:1,o:29,T:30687,c:['#e0ffff','#7fe0e6','#2a9bb0'],tilt:1.7,pos:'Thứ 7',size:'To gấp 4 lần Trái Đất',year:'84 năm',moons:'Gần 30',
+ {id:'ur',n:'Sao Thiên Vương',r:1,o:29,T:30687,c:['#e0ffff','#7fe0e6','#2a9bb0'],tilt:1.7,pos:'Thứ 7',size:'To gấp 4 lần Trái Đất',year:'84 năm',moons:'29',
   t:'Sao Thiên Vương nằm nghiêng, lăn quanh Mặt Trời như một quả bóng.',e:'🎳'},
  {id:'ne',n:'Sao Hải Vương',r:1,o:33.5,T:60190,c:['#a8c4ff','#3e66e6','#1a2a8f'],pos:'Thứ 8 (xa nhất)',size:'To gấp 4 lần Trái Đất',year:'165 năm',moons:'16',
-  t:'Sao Hải Vương ở xa nhất, rất lạnh và có gió thổi mạnh nhất.',e:'💨'}];
+  t:'Sao Hải Vương ở xa nhất, rất lạnh và có gió thổi mạnh nhất.',e:'💨'},
+ {id:'ce',n:'Ceres',dw:1,r:.36,o:15.8,inc:.18,T:1682,c:['#e6e2dc','#a7a29b','#6b665f'],pos:'Vành đai tiểu hành tinh, giữa Sao Hỏa và Sao Mộc',size:'Nhỏ hơn Trái Đất khoảng 14 lần',year:'Khoảng 4 năm rưỡi',moons:'0',
+  t:'Ceres là thứ to nhất trong vành đai tiểu hành tinh. Dưới lớp đất của Ceres có thể có nước mặn.',e:'🪨'},
+ {id:'pl',n:'Sao Diêm Vương',dw:1,r:.46,o:37,inc:.3,T:90560,heart:1,c:['#f4e1c8','#c9a27e','#7d5a44'],pos:'Vành đai Kuiper, xa hơn Sao Hải Vương',size:'Nhỏ hơn cả Mặt Trăng của chúng ta',year:'248 năm',moons:'5',
+  t:'Ngày xưa Sao Diêm Vương được gọi là hành tinh thứ 9. Từ năm 2006, nó được xếp vào nhóm hành tinh lùn. Trên Sao Diêm Vương có một vùng đất hình trái tim!',e:'💗'},
+ {id:'ha',n:'Haumea',dw:1,r:.4,o:39.5,inc:.49,T:103700,egg:1,c:['#ffffff','#d8dde6','#8d96a8'],pos:'Vành đai Kuiper',size:'Nhỏ hơn Trái Đất khoảng 8 lần',year:'284 năm',moons:'2',
+  t:'Haumea quay rất nhanh, một ngày chỉ dài 4 giờ, nên nó bị kéo dài ra như quả trứng. Haumea còn có cả vành nhẫn!',e:'🥚'},
+ {id:'mk',n:'Makemake',dw:1,r:.38,o:41.5,inc:.5,T:111400,c:['#ffd9c2','#d48a63','#8c4a2f'],pos:'Vành đai Kuiper',size:'Nhỏ hơn Trái Đất khoảng 9 lần',year:'305 năm',moons:'1',
+  t:'Makemake rất lạnh và có màu nâu đỏ. Tên của nó lấy từ một vị thần ở đảo Phục Sinh.',e:'🧊'},
+ {id:'er',n:'Eris',dw:1,r:.46,o:44.5,inc:.77,T:204200,c:['#ffffff','#e3e6ee','#9aa1b3'],pos:'Rất xa, ngoài Vành đai Kuiper',size:'Gần bằng Sao Diêm Vương',year:'559 năm',moons:'1',
+  t:'Eris gần to bằng Sao Diêm Vương nhưng ở xa hơn nhiều. Khi tìm ra Eris, các nhà khoa học đã nghĩ ra nhóm "hành tinh lùn".',e:'❄️'}];
 const PE={sun:{n:'The Sun',size:'109 times wider than Earth',t:'The Sun is a giant star, super super hot. It gives us light and warmth.'},
  me:{n:'Mercury',pos:'1st',size:'Smaller than Earth (the smallest)',year:'88 days',t:'Mercury is the smallest planet and the closest to the Sun. Burning hot in the day, freezing cold at night.'},
  ve:{n:'Venus',pos:'2nd',size:'Almost as big as Earth',year:'225 days',t:'Venus is the hottest planet. In the evening, Venus twinkles brightly in the sky.'},
  ea:{n:'Earth',pos:'3rd',size:'This is our home!',year:'365 days',t:'Earth is our home. It has blue seas, trees, animals, and you too!'},
  ma:{n:'Mars',pos:'4th',size:'Half as big as Earth',year:'687 days',t:'Mars is the "red planet". Robot rovers are driving on Mars to explore it.'},
- ju:{n:'Jupiter',pos:'5th',size:'11 times wider than Earth (the biggest)',year:'12 years',moons:'More than 90',t:'Jupiter is the biggest planet. The red spot on Jupiter is a storm bigger than the whole Earth!'},
- sa:{n:'Saturn',pos:'6th',size:'9 times wider than Earth',year:'29 years',moons:'More than 270',t:'Saturn has beautiful rings made of rock and ice. Saturn is so light it could float on water!'},
- ur:{n:'Uranus',pos:'7th',size:'4 times wider than Earth',year:'84 years',moons:'Almost 30',t:'Uranus is tipped on its side, so it rolls around the Sun like a ball.'},
- ne:{n:'Neptune',pos:'8th (the farthest)',size:'4 times wider than Earth',year:'165 years',t:'Neptune is the farthest planet. It is very cold and has the strongest winds.'}};
+ ju:{n:'Jupiter',pos:'5th',size:'11 times wider than Earth (the biggest)',year:'12 years',t:'Jupiter is the biggest planet. The red spot on Jupiter is a storm bigger than the whole Earth!'},
+ sa:{n:'Saturn',pos:'6th',size:'9 times wider than Earth',year:'29 years',t:'Saturn has beautiful rings made of rock and ice. Saturn is so light it could float on water!'},
+ ur:{n:'Uranus',pos:'7th',size:'4 times wider than Earth',year:'84 years',t:'Uranus is tipped on its side, so it rolls around the Sun like a ball.'},
+ ne:{n:'Neptune',pos:'8th (the farthest)',size:'4 times wider than Earth',year:'165 years',t:'Neptune is the farthest planet. It is very cold and has the strongest winds.'},
+ ce:{n:'Ceres',pos:'Asteroid belt, between Mars and Jupiter',size:'About 14 times smaller than Earth',year:'About 4 and a half years',t:'Ceres is the biggest thing in the asteroid belt. There may be salty water under its ground.'},
+ pl:{n:'Pluto',pos:'Kuiper Belt, beyond Neptune',size:'Even smaller than our Moon',year:'248 years',t:'Pluto used to be called the 9th planet. In 2006 it became a dwarf planet. Pluto has a big heart-shaped patch!'},
+ ha:{n:'Haumea',pos:'Kuiper Belt',size:'About 8 times smaller than Earth',year:'284 years',t:'Haumea spins so fast (one day is only 4 hours) that it is stretched like an egg. It even has a ring!'},
+ mk:{n:'Makemake',pos:'Kuiper Belt',size:'About 9 times smaller than Earth',year:'305 years',t:'Makemake is very cold and reddish brown. It is named after a god from Easter Island.'},
+ er:{n:'Eris',pos:'Very far, past the Kuiper Belt',size:'Almost as big as Pluto',year:'559 years',t:'Eris is almost as big as Pluto but much farther away. Finding Eris made scientists create the "dwarf planet" group.'}};
 const pv=(p,k)=>LANG==='en'?(PE[p.id][k]??p[k]):p[k];
 const sScene=new THREE.Scene();
 sScene.add(new THREE.AmbientLight(0x9aa2d0,.85));
@@ -432,20 +456,26 @@ function ptex(p){/* vẽ bề mặt hành tinh */
   x.globalAlpha=1;if(p.bands){x.fillStyle='#c8452f';x.beginPath();x.ellipse(330,170,38,20,0,0,7);x.fill()}}
  else{for(let i=0;i<(p.id==='sun'?220:60);i++){x.globalAlpha=.08+rnd()*.25;x.fillStyle=rnd()<.5?p.c[2]:p.c[0];x.beginPath();x.arc(rnd()*512,rnd()*256,2+rnd()*(p.id==='sun'?14:10),0,7);x.fill()}x.globalAlpha=1}
  if(p.id==='ma'){x.fillStyle='#fff';x.fillRect(0,0,512,10);x.fillRect(0,248,512,8)}
+ if(p.heart){x.fillStyle='#fff4e6';x.beginPath();x.moveTo(256,170);x.bezierCurveTo(180,120,200,60,256,95);x.bezierCurveTo(312,60,332,120,256,170);x.fill()}
  return new THREE.CanvasTexture(c)}
 const sys=new THREE.Group();sScene.add(sys);
+function orbitPos(p,a,v){const i=p.inc||0;return v.set(Math.cos(a)*p.o,Math.sin(a)*p.o*Math.sin(i),-Math.sin(a)*p.o*Math.cos(i))}
+function dots(n,f,color,size,op){const a=new Float32Array(n*3),v=new THREE.Vector3();for(let i=0;i<n;i++){f(v,i);a.set([v.x,v.y,v.z],i*3)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));return new THREE.Points(g,new THREE.PointsMaterial({color,size,transparent:true,opacity:op,depthWrite:false}))}
+sys.add(dots(1400,v=>{const a=Math.random()*6.283,r=14.7+Math.random()*2.3;v.set(Math.cos(a)*r,(Math.random()-.5)*.6,Math.sin(a)*r)},0xb9a58f,.18,.85));
+sys.add(dots(2600,v=>{const a=Math.random()*6.283,r=35.5+Math.random()*11,i=(Math.random()-.5)*.5;v.set(Math.cos(a)*r,Math.sin(a)*r*Math.sin(i),Math.sin(a)*r*Math.cos(i))},0x9fc2ff,.22,.5));
 const B={};
 P.forEach(p=>{const geo=new THREE.SphereGeometry(p.r,48,32);
  const mat=p.id==='sun'?new THREE.MeshBasicMaterial({map:ptex(p)}):new THREE.MeshLambertMaterial({map:p.land?tex:ptex(p)});
- const m=new THREE.Mesh(geo,mat);const holder=new THREE.Group();holder.add(m);if(p.tilt)m.rotation.z=p.tilt;
+ const m=new THREE.Mesh(geo,mat);const holder=new THREE.Group();holder.add(m);if(p.tilt)m.rotation.z=p.tilt;if(p.egg)m.scale.set(1.7,.8,1);
  const hit=new THREE.Mesh(new THREE.SphereGeometry(Math.max(p.r*1.5,.9),12,8),new THREE.MeshBasicMaterial({visible:false}));hit.userData.p=p;holder.add(hit);
  if(p.rings){const rc=document.createElement('canvas');rc.width=256;rc.height=8;const rx=rc.getContext('2d');for(let i=0;i<256;i++){rx.fillStyle=`rgba(230,205,140,${(.35+.55*Math.abs(Math.sin(i*.19)*Math.cos(i*.05))).toFixed(2)})`;if(i>150&&i<165)rx.fillStyle='rgba(0,0,0,0)';rx.fillRect(i,0,1,8)}
   const rg=new THREE.RingGeometry(p.r*1.35,p.r*2.3,96,1);const pos=rg.attributes.position,uv=rg.attributes.uv,v=new THREE.Vector3();
   for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i);uv.setXY(i,(v.length()-p.r*1.35)/(p.r*.95),.5)}
   const ring=new THREE.Mesh(rg,new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(rc),side:THREE.DoubleSide,transparent:true}));ring.rotation.x=Math.PI/2-.45;holder.add(ring)}
  if(p.id==='ea'){const moon=new THREE.Mesh(new THREE.SphereGeometry(.18,24,16),new THREE.MeshLambertMaterial({color:0xdddddd}));holder.add(moon);p.moon=moon}
- if(p.o){const pts=[];for(let i=0;i<=128;i++){const a=i/128*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*p.o,0,Math.sin(a)*p.o))}
-  sys.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.22})))}
+ if(p.o){const pts=[];for(let i=0;i<=128;i++){const a=i/128*Math.PI*2;pts.push(orbitPos(p,a,new THREE.Vector3()))}
+  sys.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:p.dw?0xc9a6ff:0xffffff,transparent:true,opacity:p.dw?.4:.22})))}
  p.a=Math.random()*Math.PI*2;p.mesh=m;p.holder=holder;p.hit=hit;sys.add(holder);B[p.id]=p});
 const glow=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,20,128,128,128);
  g.addColorStop(0,'rgba(255,230,120,.9)');g.addColorStop(.35,'rgba(255,170,40,.35)');g.addColorStop(1,'rgba(255,140,0,0)');x.fillStyle=g;x.fillRect(0,0,256,256);
@@ -454,15 +484,18 @@ sys.add(glow);
 {const n=1500,a=new Float32Array(n*3);for(let i=0;i<n;i++){const v=new THREE.Vector3().randomDirection?new THREE.Vector3().randomDirection():new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();v.multiplyScalar(150+Math.random()*80);a.set([v.x,v.y,v.z],i*3)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));sScene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.6,sizeAttenuation:true})))}
 const lab=$('#labels');
-P.forEach(p=>{const d=document.createElement('div');d.className='lbl';d.textContent=pv(p,'n');d.addEventListener('click',()=>pickPlanet(p));lab.appendChild(d);p.lbl=d});
+const setPL=p=>{p.lbl.textContent=pv(p,'n');if(p.dw){const i=document.createElement('i');i.textContent=tr('dws');p.lbl.appendChild(i)}};
+P.forEach(p=>{const d=document.createElement('div');d.className='lbl'+(p.dw?' dw':'');d.addEventListener('click',()=>pickPlanet(p));lab.appendChild(d);p.lbl=d;setPL(p)});
 let speed=reduce?0:1;
 const tgt=new THREE.Vector3(),tmp=new THREE.Vector3();
 const S={yaw:.6,pitch:.62,dist:60,home:60,ps:1,focus:null,hold:false,vy:0,vx:0,
  grab(){this.hold=true;this.vy=this.vx=0},release(){this.hold=false},
  rot(dx,dy){this.vy=dx*.006;this.vx=dy*.006;this.yaw-=this.vy;this.pitch=Math.max(.08,Math.min(1.45,this.pitch+this.vx))},
- zoom(f){this.dist=Math.max(2,Math.min(140,this.dist*f))},
- tap(x,y){ray.setFromCamera({x,y},cam);const h=ray.intersectObjects(P.map(p=>p.hit))[0];if(h)pickPlanet(h.object.userData.p)},
- step(dt){P.forEach(p=>{if(p.T)p.a+=dt*speed*.0009*Math.pow(365/p.T,.5);p.holder.position.set(Math.cos(p.a)*p.o,0,-Math.sin(p.a)*p.o);p.holder.scale.setScalar(p.o?this.ps:1);p.mesh.rotation.y+=dt*.0006*(speed||.3);
+ zoom(f){this.dist*=f;const L=LV[this.lvl];
+  if(this.lvl===0){if(f>1&&this.dist>this.home*2.4){goLvl(1,'in');return}this.dist=Math.max(2,this.dist);return}
+  if(f>1&&this.dist>L.out){goLvl(2,'in');return}if(f<1&&this.dist<L.inn){goLvl(this.lvl-1,'out');return}this.dist=Math.min(this.dist,1100);this.zf=this.lvl},
+ tap(x,y){if(this.lvl){this.tapFar(x,y);return}ray.setFromCamera({x,y},cam);const h=ray.intersectObjects(P.map(p=>p.hit))[0];if(h)pickPlanet(h.object.userData.p)},
+ step(dt){if(this.lvl){this.stepFar(dt);return}P.forEach(p=>{if(p.T)p.a+=dt*speed*.0009*Math.pow(365/p.T,.5);orbitPos(p,p.a,p.holder.position);p.holder.scale.setScalar(p.o?this.ps:1);p.mesh.rotation.y+=dt*.0006*(speed||.3);
    if(p.moon){const t=performance.now()*.0012*(speed?1:.2);p.moon.position.set(Math.cos(t)*1.3,0,Math.sin(t)*1.3)}});
   if(!this.hold){this.yaw-=this.vy;this.pitch=Math.max(.08,Math.min(1.45,this.pitch+this.vx));this.vy*=.93;this.vx*=.9}
   tmp.copy(this.focus?this.focus.holder.position:new THREE.Vector3());tgt.lerp(tmp,Math.min(1,dt*.006));
@@ -471,26 +504,145 @@ const S={yaw:.6,pitch:.62,dist:60,home:60,ps:1,focus:null,hold:false,vy:0,vx:0,
   cam.updateMatrixWorld();
   P.forEach(p=>{tmp.copy(p.holder.position);tmp.y-=p.r*(p.o?this.ps:1)*(p.rings?1.5:1.15);tmp.project(cam);const vis=tmp.z<1&&Math.abs(tmp.x)<1.2&&Math.abs(tmp.y)<1.2;
    p.lbl.style.display=vis?'':'none';if(vis)p.lbl.style.transform=`translate(${((tmp.x+1)/2*W).toFixed(0)}px,${((1-tmp.y)/2*H).toFixed(0)}px) translate(-50%,0)`})}};
-function homeDist(){const vf=cam.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*cam.aspect);S.ps=cam.aspect<1?1.8:1;if(!S.focus)S.pitch=cam.aspect<1?1.0:.62;S.home=Math.max(36/Math.tan(hf),(36*Math.sin(S.pitch)+4)/Math.tan(vf))*1.02;if(!S.focus){S.zf=undefined}}
+function homeDist(){const vf=cam.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*cam.aspect);S.ps=cam.aspect<1?1.8:1;if(!S.focus)S.pitch=cam.aspect<1?1.0:.62;S.home=Math.max(46/Math.tan(hf),(46*Math.sin(S.pitch)+4)/Math.tan(vf))*1.02;if(!S.focus){S.zf=undefined}}
 function grad(p){return `<radialGradient id="g-${p.id}" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="${p.c[0]}"/><stop offset=".55" stop-color="${p.c[1]}"/><stop offset="1" stop-color="${p.c[2]}"/></radialGradient>`}
 function pic(p){const r=p.rings?26:44;let s='';
  if(p.rings)s+=`<ellipse rx="${r*2}" ry="${r*.62}" fill="none" stroke="#d9c58a" stroke-width="${r*.32}" opacity=".85" transform="rotate(-18)"/>`;
- s+=`<circle r="${r}" fill="url(#g-${p.id})"/>`;
+ s+=p.egg?`<ellipse rx="${r*1.25}" ry="${r*.7}" fill="url(#g-${p.id})"/>`:`<circle r="${r}" fill="url(#g-${p.id})"/>`;
+ if(p.heart)s+=`<path d="M0,${r*.55} C${-r*.7},${r*.05} ${-r*.45},${-r*.55} 0,${-r*.2} C${r*.45},${-r*.55} ${r*.7},${r*.05} 0,${r*.55}Z" fill="#fff4e6" opacity=".9"/>`;
  if(p.bands)s+=`<g opacity=".45"><rect x="${-r}" y="${-r*.35}" width="${r*2}" height="${r*.16}" fill="#8a4e22"/><rect x="${-r}" y="${r*.12}" width="${r*2}" height="${r*.2}" fill="#8a4e22"/><ellipse cx="${r*.35}" cy="${r*.42}" rx="${r*.22}" ry="${r*.12}" fill="#c0392b" opacity="1"/></g>`;
  if(p.land)s+=`<g fill="#3fbf5a"><ellipse cx="${-r*.3}" cy="${-r*.2}" rx="${r*.35}" ry="${r*.25}"/><ellipse cx="${r*.35}" cy="${r*.3}" rx="${r*.25}" ry="${r*.3}"/></g>`;
  if(p.rings)s+=`<path d="M${-r*2*.97},${r*.12} A${r*2} ${r*.62} 0 0 0 ${r*2*.97} ${-r*.12}" fill="none" stroke="#d9c58a" stroke-width="${r*.32}" opacity=".85" transform="rotate(-18)"/>`;
  return `<svg class="planetpic" viewBox="-60 -60 120 120"><defs>${grad(p)}</defs>${s}</svg>`}
 function pickPlanet(p){S.focus=p;S.zf=undefined;planetCard(p);shift()}
 function planetCard(p,quiet){lastCard=()=>planetCard(p,true);const n=pv(p,'n'),pos=pv(p,'pos'),t=pv(p,'t');
- const rows=p.o?`<div class="row"><span class="ic">🔢</span><div><small>${tr('order')}</small><b>${pos}</b></div></div>
+ const rows=p.dw?`<div class="row dwr"><span class="ic">🔹</span><div><small>${tr('kind')}</small><b>${tr('dwarf')}</b></div></div>
+ <div class="row"><span class="ic">📍</span><div><small>${tr('where')}</small><b>${pos}</b></div></div>
+ <div class="row"><span class="ic">📏</span><div><small>${tr('size')}</small><b>${pv(p,'size')}</b></div></div>
+ <div class="row"><span class="ic">🔄</span><div><small>${tr('year')}</small><b>${pv(p,'year')}</b></div></div>
+ <div class="row"><span class="ic">🌙</span><div><small>${tr('moons')}</small><b>${p.moons}</b></div></div>`:p.o?`<div class="row"><span class="ic">🔢</span><div><small>${tr('order')}</small><b>${pos}</b></div></div>
  <div class="row"><span class="ic">📏</span><div><small>${tr('size')}</small><b>${pv(p,'size')}</b></div></div>
  <div class="row"><span class="ic">🔄</span><div><small>${tr('year')}</small><b>${pv(p,'year')}</b></div></div>
  <div class="row"><span class="ic">🌙</span><div><small>${tr('moons')}</small><b>${pv(p,'moons')}</b></div></div>`
  :`<div class="row"><span class="ic">📏</span><div><small>${tr('size')}</small><b>${pv(p,'size')}</b></div></div><div class="row"><span class="ic">🔥</span><div><small>${tr('hot')}</small><b>${tr('hotv')}</b></div></div>`;
  openCard(`<div class="big">${pic(p)}</div><div class="name">${n}</div><button class="say" id="say">${tr('say')}</button><div class="rows">${rows}</div>
- <div class="fact"><span class="ic">${p.e}</span><span>${t}</span></div>`,
- `${n}. ${p.o?tr('planet')+(LANG==='en'?p.pos.replace(/\D/g,''):pos.replace(' (xa nhất)','').toLowerCase())+tr('fromSun'):''}${t}`,quiet)}
+ <div class="fact"><span class="ic">${p.e}</span><span>${t}</span></div>${p.dw?`<div class="fact dwn"><span class="ic">🔹</span><span>${tr('dnote')}</span></div>`:''}${p.o?`<div class="src">${tr('moonNote')}</div>`:''}`,
+ `${n}. ${p.dw?tr('dwSay')+' '+t:''}${p.dw?'':p.o?tr('planet')+(LANG==='en'?p.pos.replace(/\D/g,''):pos.replace(' (xa nhất)','').toLowerCase())+tr('fromSun'):''}${p.dw?'':t}`,quiet)}
 function homeSpace(){S.focus=null;S.zf=undefined}
+/* ---------- PHÓNG RA XA: NGÂN HÀ VÀ VŨ TRỤ ---------- */
+const FT={vi:{z0:'Hệ Mặt Trời',z1:'Ngân Hà',z2:'Vũ trụ',sunHere:'☀️ Mặt Trời ở đây',core:'Tâm Ngân Hà',zoomHint:'🤏 Phóng ra xa hơn để thấy Ngân Hà!',
+  cap0:'☀️ Hệ Mặt Trời của chúng ta',cap1:'🌌 Đây là Ngân Hà! Mặt Trời ở chỗ ghim đỏ.',cap2:'🔭 Xa hơn nữa: Ngân Hà và các thiên hà hàng xóm.',ly:'Năm ánh sáng là quãng đường ánh sáng đi trong 1 năm, khoảng 9.500 tỷ km.'},
+ en:{z0:'Solar System',z1:'Milky Way',z2:'Universe',sunHere:'☀️ Our Sun is here',core:'Galaxy centre',zoomHint:'🤏 Zoom out more to see the Milky Way!',
+  cap0:'☀️ Our Solar System',cap1:'🌌 This is the Milky Way! The Sun is at the red pin.',cap2:'🔭 Even farther: the Milky Way and its neighbour galaxies.',ly:'A light-year is how far light travels in one year, about 9.5 trillion km.'}};
+const ft=k=>FT[LANG][k];
+const FAR={
+ mw:{e:'🌌',k:'spiral',vi:{n:'Ngân Hà',rows:[['🌀','Loại','Thiên hà xoắn ốc'],['⭐','Số ngôi sao','Khoảng 100 đến 400 tỷ'],['📏','Rộng bao nhiêu?','Ánh sáng phải đi khoảng 100.000 năm']],
+   t:'Ngân Hà là thiên hà của chúng ta. Mặt Trời chỉ là một trong hàng tỷ ngôi sao ở đây. Vào đêm thật tối, Ngân Hà trông như một dải sữa mờ trên bầu trời.'},
+  en:{n:'The Milky Way',rows:[['🌀','Type','Spiral galaxy'],['⭐','Stars','About 100 to 400 billion'],['📏','How wide?','Light takes about 100,000 years to cross it']],
+   t:'The Milky Way is our galaxy. The Sun is just one of billions of stars in it. On a very dark night it looks like a milky band across the sky.'}},
+ core:{e:'🕳️',k:'ell',vi:{n:'Tâm Ngân Hà',rows:[['🕳️','Ở giữa có gì?','Một hố đen khổng lồ tên là Sagittarius A*'],['⚖️','Nặng bao nhiêu?','Bằng khoảng 4 triệu Mặt Trời']],
+   t:'Hố đen hút mọi thứ ở quá gần, kể cả ánh sáng. Nhưng nó ở rất rất xa chúng ta, bé đừng lo nhé!'},
+  en:{n:'Centre of the Milky Way',rows:[['🕳️','What is in the middle?','A giant black hole called Sagittarius A*'],['⚖️','How heavy?','About 4 million Suns']],
+   t:'A black hole pulls in everything that gets too close, even light. But it is very, very far from us, so no need to worry!'}},
+ and:{e:'🌀',k:'spiral',ly:1,vi:{n:'Thiên hà Tiên Nữ (Andromeda)',rows:[['🌀','Loại','Thiên hà xoắn ốc'],['📍','Cách chúng ta','Khoảng 2,5 triệu năm ánh sáng'],['⭐','Số ngôi sao','Khoảng 1 nghìn tỷ']],
+   t:'Tiên Nữ là thiên hà lớn gần chúng ta nhất, còn to hơn cả Ngân Hà. Đêm thật tối có thể thấy nó bằng mắt thường như một đốm mờ. Vài tỷ năm nữa, nó có thể gặp Ngân Hà.'},
+  en:{n:'Andromeda Galaxy',rows:[['🌀','Type','Spiral galaxy'],['📍','Distance','About 2.5 million light-years'],['⭐','Stars','About 1 trillion']],
+   t:'Andromeda is the closest big galaxy, even bigger than the Milky Way. On a very dark night you can see it with your eyes as a fuzzy spot. In a few billion years it may meet the Milky Way.'}},
+ tri:{e:'🔺',k:'spiral',ly:1,vi:{n:'Thiên hà Tam Giác',rows:[['🌀','Loại','Thiên hà xoắn ốc'],['📍','Cách chúng ta','Khoảng 3 triệu năm ánh sáng'],['⭐','Số ngôi sao','Khoảng 40 tỷ']],
+   t:'Đây là thiên hà lớn thứ ba trong nhóm của chúng ta, sau Tiên Nữ và Ngân Hà.'},
+  en:{n:'Triangulum Galaxy',rows:[['🌀','Type','Spiral galaxy'],['📍','Distance','About 3 million light-years'],['⭐','Stars','About 40 billion']],
+   t:'This is the third biggest galaxy in our group, after Andromeda and the Milky Way.'}},
+ lmc:{e:'☁️',k:'irr',ly:1,vi:{n:'Đám mây Magellan Lớn',rows:[['🌀','Loại','Thiên hà lùn'],['📍','Cách chúng ta','Khoảng 160.000 năm ánh sáng']],
+   t:'Đây là một thiên hà nhỏ đi theo Ngân Hà. Ở Nam bán cầu, như nước Úc, có thể thấy nó trên trời đêm như một đám mây nhỏ.'},
+  en:{n:'Large Magellanic Cloud',rows:[['🌀','Type','Dwarf galaxy'],['📍','Distance','About 160,000 light-years']],
+   t:'A small galaxy that travels with the Milky Way. From the southern half of the Earth, like Australia, it looks like a little cloud in the night sky.'}},
+ smc:{e:'☁️',k:'irr',ly:1,vi:{n:'Đám mây Magellan Nhỏ',rows:[['🌀','Loại','Thiên hà lùn'],['📍','Cách chúng ta','Khoảng 200.000 năm ánh sáng']],
+   t:'Em nhỏ của Đám mây Magellan Lớn, cũng đi theo Ngân Hà.'},
+  en:{n:'Small Magellanic Cloud',rows:[['🌀','Type','Dwarf galaxy'],['📍','Distance','About 200,000 light-years']],
+   t:'The little sister of the Large Magellanic Cloud. It also travels with the Milky Way.'}}};
+const dotTex=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');const g=x.createRadialGradient(16,16,0,16,16,16);
+ g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.6)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)})();
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v)};
+function galCanvas(kind,tint){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.globalCompositeOperation='lighter';
+ const g=x.createRadialGradient(128,128,0,128,128,kind==='irr'?70:120);g.addColorStop(0,'rgba(255,236,190,.95)');g.addColorStop(.25,`rgba(${tint},.35)`);g.addColorStop(1,'rgba(0,0,0,0)');
+ if(kind==='ell'){x.save();x.translate(128,128);x.scale(1,.7);x.translate(-128,-128);x.fillStyle=g;x.fillRect(0,0,256,256);x.restore();return c}
+ x.fillStyle=g;x.fillRect(0,0,256,256);
+ for(let i=0;i<2600;i++){let px,py;if(kind==='spiral'){const arm=i%2,r=8+Math.random()**.8*105,th=arm*Math.PI+Math.log(r/8)*2.1+gauss()*.22;px=128+Math.cos(th)*r+gauss()*3;py=128+Math.sin(th)*r+gauss()*3}
+  else{px=128+gauss()*38+Math.sin(i)*10;py=128+gauss()*26}
+  x.fillStyle=Math.random()<.12?'rgba(255,150,200,.5)':`rgba(${tint},${(.25+Math.random()*.4).toFixed(2)})`;x.beginPath();x.arc(px,py,.6+Math.random()*1.4,0,7);x.fill()}
+ return c}
+const LV=[{},{home:300,inn:45,out:950,c:new THREE.Vector3()},{home:165,inn:22,out:1e9,c:new THREE.Vector3(28,0,-28)}];
+/* lớp 1: Ngân Hà */
+const gxScene=new THREE.Scene();const galaxy=new THREE.Group();gxScene.add(galaxy);let sunPos;
+{const N=30000,pos=new Float32Array(N*3),col=new Float32Array(N*3),c=new THREE.Color();
+ for(let i=0;i<N;i++){let x,y,z;
+  if(i<6000){const r=Math.abs(gauss())*9;const v=new THREE.Vector3(gauss(),gauss()*.55,gauss()).setLength(r);x=v.x;y=v.y;z=v.z;c.setRGB(1,.85,.6)}
+  else if(i<10000){const r=Math.sqrt(Math.random())*105,a=Math.random()*6.283;x=Math.cos(a)*r;z=Math.sin(a)*r;y=gauss()*1.5;c.setRGB(.45,.5,.7)}
+  else{const arm=i%4,r=8+Math.random()**.8*95,th=arm*Math.PI/2+Math.log(r/8)*2.2+gauss()*(arm%2?.32:.2);x=Math.cos(th)*r+gauss()*2.4;z=Math.sin(th)*r+gauss()*2.4;y=gauss()*(1.6-r/90);
+   const t=r/100;if(Math.random()<.08)c.setRGB(1,.5,.72);else c.setRGB(1-.35*t,.88-.1*t,.72+.28*t)}
+  const b=.55+Math.random()*.45;pos.set([x,y,z],i*3);col.set([c.r*b,c.g*b,c.b*b],i*3)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ galaxy.add(new THREE.Points(g,new THREE.PointsMaterial({size:2.3,vertexColors:true,map:dotTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})));
+ const th=Math.log(62/8)*2.2+.05;sunPos=new THREE.Vector3(Math.cos(th)*62,0,Math.sin(th)*62)}
+{const cg=document.createElement('canvas');cg.width=cg.height=128;const x=cg.getContext('2d');const gr=x.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,240,200,.95)');gr.addColorStop(.4,'rgba(255,200,120,.35)');gr.addColorStop(1,'rgba(255,180,90,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cg),blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(48,48,1);galaxy.add(s)}
+gxScene.add(dots(2500,v=>v.set(gauss(),gauss(),gauss()).setLength(1400+Math.random()*600),0xffffff,3,.7));
+const sunPin=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex('📍'),depthTest:false}));sunPin.scale.set(10,10,1);sunPin.renderOrder=5;galaxy.add(sunPin);
+const hitM=new THREE.MeshBasicMaterial({visible:false});
+const gHits=[(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(9,8,6),hitM);m.position.copy(sunPos);m.userData.k='sun';galaxy.add(m);return m})(),
+ (()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(14,8,6),hitM);m.userData.k='core';galaxy.add(m);return m})(),
+ (()=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(105,105,6,24),hitM);m.userData.k='mw';galaxy.add(m);return m})()];
+/* lớp 2: các thiên hà */
+const csScene=new THREE.Scene();const GALS={};
+const galMesh=(k,kind,tint,size,p,rx,rz)=>{const cv2=galCanvas(kind,tint);const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv2),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+ m.position.set(...p);m.rotation.set(rx,0,rz);csScene.add(m);const h=new THREE.Mesh(new THREE.SphereGeometry(size*.4,8,6),hitM);h.position.copy(m.position);h.userData.k=k;csScene.add(h);GALS[k]={m,h,img:cv2.toDataURL()};return m};
+galMesh('mw','spiral','190,210,255',26,[0,0,0],-1.25,.2);
+galMesh('and','spiral','200,215,255',44,[75,14,-50],-1.4,.6);
+galMesh('tri','spiral','180,200,255',17,[50,-26,-70],-.6,1.1);
+galMesh('lmc','irr','210,220,255',7,[-14,9,10],-.3,.2);
+galMesh('smc','irr','210,220,255',4.5,[-20,-8,6],-.2,.8);
+GALS.core={img:galCanvas('ell','255,210,150').toDataURL()};
+const bgT=[0,1,2,3,4,5].map(i=>new THREE.CanvasTexture(galCanvas(['spiral','ell','irr'][i%3],['190,210,255','255,220,180','255,190,220'][i%3])));
+for(let i=0;i<160;i++){
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:bgT[i%6],blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.75,rotation:Math.random()*6}));
+ s.position.set(gauss(),gauss(),gauss()).setLength(260+Math.random()*420);const z=3+Math.random()*9;s.scale.set(z,z*(.5+Math.random()*.5),1);csScene.add(s)}
+csScene.add(dots(1500,v=>v.set(gauss(),gauss(),gauss()).setLength(1500+Math.random()*500),0xffffff,3,.5));
+const cHits=Object.keys(GALS).filter(k=>GALS[k].h).map(k=>GALS[k].h);
+/* nhãn các lớp xa */
+const FL=[];
+const mkL=(lvl,key,getPos)=>{const d=document.createElement('div');d.className='lbl far'+(key==='sunHere'?' you':'');d.addEventListener('click',()=>{if(key==='sunHere')goLvl(0,'in');else{farCard(key);shift()}});lab.appendChild(d);d.style.display='none';FL.push({lvl,key,getPos,el:d});return d};
+const tv=new THREE.Vector3();
+mkL(1,'sunHere',()=>tv.copy(sunPos).applyMatrix4(galaxy.matrixWorld).add(new THREE.Vector3(0,-7,0)));
+mkL(1,'core',()=>tv.set(0,-12,0));
+['mw','and','tri','lmc','smc'].forEach(k=>mkL(2,k,()=>tv.copy(GALS[k].m.position).add(new THREE.Vector3(0,GALS[k].m.geometry.parameters.height*(k==='lmc'?.55:k==='smc'?-.9:-.32),0))));
+function farText(){FL.forEach(l=>l.el.textContent=l.key==='sunHere'||l.key==='core'?ft(l.key):FAR[l.key][LANG].n);
+ ['z0','z1','z2'].forEach(k=>$('#'+k+' span').textContent=ft(k))}
+function farCard(k,quiet){lastCard=()=>farCard(k,true);const f=FAR[k],d=f[LANG];
+ openCard(`<div class="big"><img class="flag gal" src="${GALS[k==='core'?'core':k].img}" alt=""><span class="pic">${f.e}</span></div><div class="name">${d.n}</div><button class="say" id="say">${tr('say')}</button>
+ <div class="rows">${d.rows.map(r=>`<div class="row"><span class="ic">${r[0]}</span><div><small>${r[1]}</small><b>${r[2]}</b></div></div>`).join('')}</div>
+ <div class="fact"><span class="ic">${f.e}</span><span>${d.t}</span></div>${f.ly?`<div class="src">${ft('ly')}</div>`:''}`,`${d.n}. ${d.t}`,quiet)}
+function caption(t){const h=$('#shint');h.textContent=t;h.style.opacity=1;clearTimeout(caption.t);caption.t=setTimeout(()=>h.style.opacity=0,3800)}
+function goLvl(n,dir){closeCard();S.focus=null;const old=S.lvl;S.lvl=n;
+ lab.querySelectorAll('.lbl').forEach(e=>e.style.display='none');
+ ['z0','z1','z2'].forEach((k,i)=>$('#'+k).classList.toggle('on',i===n));
+ if(n===0){S.dist=dir==='out'?S.home*2:S.home;S.zf=undefined;tgt.set(0,0,0);S.pitch=cam.aspect<1?1.0:.62}
+ else{const L=LV[n];L.homeD=L.home/Math.sin(Math.min(cam.fov*Math.PI/360,Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect)))*.42;
+  if(n===1){if(old===0){tgt.copy(sunPos);S.dist=30}else{tgt.set(0,0,0);S.dist=L.homeD*2.2}S.pitch=.75}
+  else{tgt.set(0,0,0);S.dist=old===1?30:L.homeD;S.pitch=.45}S.zf=undefined}
+ const c=ft('cap'+n);caption(c);speak(c.replace(/^\S+\s/,''))}
+S.lvl=0;
+S.stepFar=function(dt){const L=LV[this.lvl];galaxy.rotation.y+=dt*.00002*(speed||.3);
+ if(!this.hold){this.yaw-=this.vy;this.pitch=Math.max(.08,Math.min(1.45,this.pitch+this.vx));this.vy*=.93;this.vx*=.9}
+ tgt.lerp(L.c,Math.min(1,dt*.0015));
+ if(this.zf!==this.lvl){this.dist+=(L.homeD-this.dist)*Math.min(1,dt*.004);if(Math.abs(L.homeD-this.dist)<L.homeD*.02)this.zf=this.lvl}
+ cam.position.set(tgt.x+this.dist*Math.cos(this.pitch)*Math.sin(this.yaw),tgt.y+this.dist*Math.sin(this.pitch),tgt.z+this.dist*Math.cos(this.pitch)*Math.cos(this.yaw));cam.lookAt(tgt);cam.updateMatrixWorld();galaxy.updateMatrixWorld();
+ if(this.lvl===1){sunPin.position.copy(sunPos).y=4+Math.abs(Math.sin(performance.now()/300))*2;const k=this.dist/60;sunPin.scale.set(4+k*2,4+k*2,1)}
+ FL.forEach(l=>{if(l.lvl!==this.lvl){return}const p=l.getPos().project(cam);const vis=p.z<1&&Math.abs(p.x)<1.1&&Math.abs(p.y)<1.1;l.el.style.display=vis?'':'none';
+  if(vis)l.el.style.transform=`translate(${((p.x+1)/2*W).toFixed(0)}px,${((1-p.y)/2*H).toFixed(0)}px) translate(-50%,0)`})};
+S.tapFar=function(x,y){ray.setFromCamera({x,y},cam);const h=ray.intersectObjects(this.lvl===1?gHits:cHits)[0];if(!h)return;const k=h.object.userData.k;
+ if(k==='sun'){goLvl(0,'in');return}farCard(k);shift()};
+['z0','z1','z2'].forEach((k,i)=>$('#'+k).addEventListener('click',()=>{if(S.lvl!==i)goLvl(i,i>S.lvl?'in':'out')}));
+
 const setSpd=(v,b)=>{speed=v;['#s-pause','#s-slow','#s-fast'].forEach(s=>$(s).classList.toggle('on',s===b))};
 $('#s-pause').addEventListener('click',()=>setSpd(0,'#s-pause'));
 $('#s-slow').addEventListener('click',()=>setSpd(1,'#s-slow'));
@@ -643,11 +795,12 @@ function buildTown(){
 function enterTown(){location.hash='lang-cua-be'}
 
 /* ---------- chuyển tab và vòng vẽ ---------- */
-onClose=()=>{if(mode==='map')clearCountry();else{homeSpace();shift()}};
+onClose=()=>{if(mode==='map')clearCountry();else{if(!S.lvl)homeSpace();shift()}};
 function show(v){closeCard();shutFinder();shutGame();mode=v==='he-mat-troi'?'space':v==='lang-cua-be'?'town':'map';
  if(mode==='town'&&!town){town=buildTown()}
  ['map','space','town'].forEach(k=>$('#'+k).classList.toggle('on',mode===k));main.classList.toggle('night',mode==='space');main.classList.toggle('day',mode==='town');
  $('#t-map').setAttribute('aria-selected',mode!=='space');$('#t-space').setAttribute('aria-selected',mode==='space');cam.fov=mode==='town'?55:40;resize();
+ if(mode==='space'&&!S.hinted){S.hinted=1;setTimeout(()=>caption(ft('zoomHint')),800)}
  if(mode==='town'){town.dist=cam.aspect<1?19:13;const h=$('#thint');h.textContent=tt('tap');h.style.opacity=1;setTimeout(()=>h.style.opacity=0,4500);$('#stars').textContent='⭐ '+stars}}
 $('#tback').addEventListener('click',()=>{location.hash='the-gioi';show('the-gioi')});
 $('#t-map').addEventListener('click',()=>{location.hash='the-gioi';show('the-gioi')});
@@ -655,15 +808,15 @@ $('#t-space').addEventListener('click',()=>{location.hash='he-mat-troi';show('he
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 let last=0;
 function loop(t){const dt=Math.min(50,t-(last||t));last=t;
- if(mode==='map'){G.step(dt);R.render(gScene,cam);updGL()}else if(mode==='town'){town.step(dt);R.render(town.sc,cam)}else{S.step(dt);R.render(sScene,cam)}
+ if(mode==='map'){G.step(dt);R.render(gScene,cam);updGL()}else if(mode==='town'){town.step(dt);R.render(town.sc,cam)}else{S.step(dt);R.render(S.lvl===1?gxScene:S.lvl===2?csScene:sScene,cam)}
  requestAnimationFrame(loop)}
 show(location.hash.slice(1)||'the-gioi');G.to(105,15,gHome());G.anim.t=1;
 requestAnimationFrame(loop);
 function applyLang(){document.documentElement.lang=LANG;document.title=tr('title');
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));
  $('#l-vi').setAttribute('aria-pressed',LANG==='vi');$('#l-en').setAttribute('aria-pressed',LANG==='en');
- legend();labelText();if(!finder.hidden)renderFinder();P.forEach(p=>p.lbl.textContent=pv(p,'n'));if($('#hint').style.opacity!=='0')$('#hint').textContent=tr('hint');pickVoice();
- if(lastCard&&card.classList.contains('on'))lastCard();if(town)town.relabel();if(game){$('#gtitle').textContent=tt(game);newQ()}}
+ legend();labelText();if(!finder.hidden)renderFinder();P.forEach(setPL);if($('#hint').style.opacity!=='0')$('#hint').textContent=tr('hint');pickVoice();
+ farText();if(lastCard&&card.classList.contains('on'))lastCard();if(town)town.relabel();if(game){$('#gtitle').textContent=tt(game);newQ()}}
 const setLang=l=>{LANG=l;try{localStorage.setItem('lang',l)}catch(e){}try{speechSynthesis.cancel()}catch(e){}applyLang()};
 $('#l-vi').addEventListener('click',()=>setLang('vi'));$('#l-en').addEventListener('click',()=>setLang('en'));
 applyLang();setTimeout(()=>$('#hint').style.opacity=0,4000);
