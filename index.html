@@ -844,8 +844,8 @@ $('#t-space').addEventListener('click',()=>{location.hash='he-mat-troi';show('he
 $('#t-learn').addEventListener('click',()=>{location.hash='hoc';show('hoc')});
 $('#t-games').addEventListener('click',()=>{location.hash='tro-choi';show('tro-choi')});
 /* các ứng dụng học: thêm ứng dụng mới vào đây */
-const APPS=[{e:'🔔',bg:'linear-gradient(145deg,#ffe066,#f4a300)',vi:'Rung chuông vàng',en:'Ring the Golden Bell',sub:'English',url:''}];
-function renderApps(){$('#apps').innerHTML=APPS.map((a,i)=>`<${a.url?`a href="${a.url}" target="_blank" rel="noopener"`:'button'} class="app" data-i="${i}"><span class="ico" style="background:${a.bg}">${a.e}</span><span>${LANG==='vi'?a.vi:a.en}<br><small>${a.url?a.sub:a.sub+' · '+tr('soon')}</small></span></${a.url?'a':'button'}>`).join('');
+const APPS=[{e:'🔔',bg:'linear-gradient(145deg,#ffe066,#f4a300)',vi:'Rung chuông vàng',en:'Ring the Golden Bell',sub:'English',url:location.hostname.endsWith('github.io')?'golden-bell/':'https://ngovan810.github.io/finn-kham-pha-the-gioi/golden-bell/'}];
+function renderApps(){$('#apps').innerHTML=APPS.map((a,i)=>`<${a.url?`a href="${a.url}"${a.url.startsWith('http')?' target="_blank" rel="noopener"':''}`:'button'} class="app" data-i="${i}"><span class="ico" style="background:${a.bg}">${a.e}</span><span>${LANG==='vi'?a.vi:a.en}<br><small>${a.url?a.sub:a.sub+' · '+tr('soon')}</small></span></${a.url?'a':'button'}>`).join('');
  $('#apps').querySelectorAll('button.app').forEach(b=>b.addEventListener('click',()=>{const a=APPS[b.dataset.i];caption(tr('soon')+' 🔔');speak((LANG==='vi'?a.vi:a.en)+'. '+tr('soon'))}))}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 if(window.visualViewport){const fv=()=>{const f=$('#finder');if(!f)return;const r=f.getBoundingClientRect();f.style.maxHeight=Math.max(220,visualViewport.height+visualViewport.offsetTop-r.top-10)+'px'};visualViewport.addEventListener('resize',fv);visualViewport.addEventListener('scroll',fv)}

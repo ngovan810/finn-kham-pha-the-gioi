@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ring the Golden Bell – English quiz</title>
+<meta name="claude:search" content="An English quiz game for preschoolers and 6-year-olds in the style of the Golden Bell TV quiz show. Kids answer questions on 13 everyday topics such as animals, weather, food and family, plus rhyming words, homophones and odd-one-out puzzles, with hearts, a timer, read-aloud, a 50:50 lifeline and a final golden bell question. Deep blue stage, swinging golden bell, chunky rounded buttons. Also called Rung Chuông Vàng, kids English quiz, ESL vocabulary game.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--st:#1a2a8c;--st2:#101c66;--gold:#ffc928;--gold2:#e08a00;--coral:#ff5a4e;--card:#fff;--ink:#1b1f3b;--ok:#17a865}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--st);color:#fff;font:17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.app{max-width:540px;margin:0 auto;min-height:100dvh;padding:14px 16px 32px;position:relative}
+.scr{display:none}.scr.on{display:block}
+.big{display:block;width:100%;background:var(--coral);color:#fff;font-weight:800;font-size:24px;line-height:1.15;padding:14px;border-radius:20px;box-shadow:0 6px 0 #c23a30;margin-top:14px}
+.big:active{translate:0 4px;box-shadow:0 2px 0 #c23a30}
+.cf{position:fixed;top:-14px;width:9px;height:14px;border-radius:2px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--x),106vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a href="../#hoc" class="bk" aria-label="Về Bé khám phá">⬅ 🌍</a>
+<style>.bk{position:absolute;left:12px;top:10px;z-index:50;background:#fff;color:#1b1f3b;font-weight:800;text-decoration:none;padding:8px 14px;border-radius:99px;box-shadow:0 4px 0 #8f9ad8;font-size:18px}.app{padding-top:64px!important}</style>
+<div class="app" id="app">
+
+<style>
+.brand{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--gold);font-size:15px}
+.brand span{opacity:.75;font-weight:600;color:#fff}
+.hero{position:relative;display:grid;place-items:center;padding:8px 0 0;overflow:hidden}
+.rays{position:absolute;width:min(92vw,380px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(var(--gold) 0 9deg,transparent 9deg 30deg);opacity:.16;-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent);animation:spin 40s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.bell{position:relative;width:min(52vw,210px);transform-origin:50% 10%;animation:sway 3.2s ease-in-out infinite}
+.bell.ring{animation:ring .9s ease-in-out 3}
+@keyframes sway{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+@keyframes ring{0%,100%{rotate:0}20%{rotate:20deg}45%{rotate:-17deg}70%{rotate:10deg}85%{rotate:-5deg}}
+h1{font-size:clamp(38px,10.5vw,52px);line-height:1;margin:8px 0 0;text-align:center;color:var(--gold);font-weight:800;text-shadow:0 4px 0 var(--gold2)}
+.sub{text-align:center;margin:8px 0 12px;font-size:18px;font-weight:600}
+.panel{background:var(--st2);border-radius:22px;padding:12px 14px;margin-top:10px}
+.lbl{font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.seg button{min-height:52px;border-radius:14px;background:#26369e;font-weight:700;font-size:17px;line-height:1.1}
+.seg button small{display:block;font-size:13px;font-weight:600;opacity:.8}
+.seg button.on{background:var(--gold);color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;font-weight:600}
+.sw{width:56px;height:32px;border-radius:99px;background:#3a4aa8;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-pressed=true]{background:var(--ok)}
+.sw[aria-pressed=true]::after{left:28px}
+.note{font-size:14px;opacity:.8;margin-top:12px;text-align:center}
+h3{margin:22px 0 8px;font-size:20px;color:var(--gold)}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chip{background:#fff;color:var(--ink);border-radius:18px;padding:10px 12px;font-weight:700;text-align:left;min-height:56px;display:flex;gap:10px;align-items:center;box-shadow:0 5px 0 #8f9ad8;line-height:1.15}
+.chip i{flex:none;width:14px;height:14px;border-radius:50%}
+.chip:active{translate:0 3px;box-shadow:0 2px 0 #8f9ad8}
+.chip.ty{background:#fff6d6}
+</style>
+<section id="home" class="scr on">
+  <div class="brand">LAYER7 <span>English quiz · Ages 4–6</span></div>
+  <div class="hero">
+    <div class="rays"></div>
+    <svg class="bell" id="bellSvg" viewBox="0 0 200 212" aria-hidden="true">
+      <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#ffe789"/><stop offset=".5" stop-color="#ffc928"/><stop offset="1" stop-color="#df8700"/></linearGradient></defs>
+      <circle cx="100" cy="20" r="13" fill="none" stroke="#e08a00" stroke-width="7"/>
+      <path d="M100 32C64 32 54 70 52 108c-2 34-12 46-30 58h156c-18-12-28-24-30-58-2-38-12-76-48-76z" fill="url(#gg)"/>
+      <path d="M76 58c-8 14-10 32-11 52" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>
+      <rect x="14" y="162" width="172" height="18" rx="9" fill="#e08a00"/>
+      <circle cx="100" cy="194" r="13" fill="#c97800"/>
+    </svg>
+  </div>
+  <h1>Ring the Golden Bell</h1>
+  <p class="sub">The English quiz show for little learners</p>
+
+  <div class="panel">
+    <div class="lbl">Who is playing?</div>
+    <div class="seg" id="seg">
+      <button data-v="p" class="on">Preschool<small>Ages 4–5</small></button><button data-v="6">Big kids<small>Age 6</small></button>
+    </div>
+    <div class="row"><span>30-second timer</span><button class="sw" id="tgT" aria-pressed="true" aria-label="Timer"></button></div>
+    <div class="row"><span>Read questions aloud</span><button class="sw" id="tgV" aria-pressed="true" aria-label="Read aloud"></button></div>
+  </div>
+
+  <button class="big" id="startBtn">Start the game</button>
+  <p class="note">15 questions, 3 hearts and one 50:50 lifeline. Get through them all to reach the Golden Bell question.</p>
+
+  <h3>Practice a topic</h3>
+  <div class="chips" id="chips"></div>
+  <h3>Practice a puzzle type</h3>
+  <div class="chips" id="chips2">
+    <button class="chip ty" data-t="rhyme"><i style="background:#ff5a4e"></i>Rhyming words</button>
+    <button class="chip ty" data-t="odd"><i style="background:#2f6bff"></i>Odd one out</button>
+    <button class="chip ty" data-t="hom"><i style="background:#8e5bd6"></i>Sounds the same</button>
+    <button class="chip ty" data-t="gold"><i style="background:#ffc928"></i>Golden Bell set</button>
+  </div>
+  <p class="note">Over 170 hand-written questions on 13 topics, plus new rhymes, odd-one-out puzzles and counting games made up every round.</p>
+</section>
+
+<style>
+.bar{display:flex;align-items:center;gap:8px}
+.ic{width:44px;height:44px;border-radius:50%;background:var(--st2);display:grid;place-items:center;flex:none}
+.pill{background:var(--st2);border-radius:99px;padding:5px 12px;font-weight:700;font-size:16px;white-space:nowrap}
+#hearts{display:flex;gap:2px;margin-left:auto}
+#hearts svg{width:26px;height:26px}
+.card{background:var(--card);color:var(--ink);border-radius:26px;padding:14px 16px;margin-top:12px;box-shadow:0 8px 0 var(--st2)}
+.app.gold .card{background:#fff8dc;box-shadow:0 0 0 4px var(--gold),0 9px 0 4px var(--gold2)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px}
+.tag{font-size:15px;font-weight:700;padding:3px 12px;border-radius:99px;color:#fff;line-height:1.3}
+#tmr{width:52px;height:52px;flex:none}
+#tmrc{transition:stroke-dashoffset .1s linear}
+.qt{font-size:clamp(22px,6vw,27px);font-weight:700;line-height:1.25;margin:6px 0}
+.qt q{quotes:"\201C" "\201D";color:#ff5a4e}
+.figw{display:grid;place-items:center;margin:6px 0}
+.figw:empty{display:none}
+.fig{width:100%;height:auto}
+.say{display:inline-flex;align-items:center;gap:6px;background:#eef1ff;color:var(--st);font-weight:700;padding:6px 14px;border-radius:99px;min-height:44px;font-size:16px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}
+.opts.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:#fff;color:var(--ink);border-radius:20px;padding:10px 14px;min-height:64px;display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;box-shadow:0 5px 0 #8f9ad8;text-align:left;line-height:1.1}
+.opt>b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--st);color:var(--gold);display:grid;place-items:center;font-size:18px}
+.opt:not(:disabled):active{translate:0 3px;box-shadow:0 2px 0 #8f9ad8}
+.opt.ok{background:var(--ok);color:#fff;box-shadow:0 5px 0 #0d7a48}
+.opt.bad{background:var(--coral);color:#fff;box-shadow:0 5px 0 #c23a30}
+.opt.ok>b,.opt.bad>b{background:#fff;color:var(--ink)}
+.opt.gone{visibility:hidden}
+.opt:disabled{cursor:default}
+.vsh{width:52px;height:52px;flex:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tool{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:var(--ink);font-weight:800;border-radius:99px;padding:8px 16px;min-height:44px;box-shadow:0 4px 0 var(--gold2);font-size:16px}
+.tool.alt{background:#fff;box-shadow:0 4px 0 #8f9ad8}
+.tool[hidden]{display:none}
+.tool:active{translate:0 2px}
+.fb{margin-top:16px;background:var(--st2);border-radius:22px;padding:14px 16px}
+.fbT{font-size:28px;font-weight:800;line-height:1.15}
+.fb.good .fbT{color:#7dffb0}
+.fb.bad .fbT{color:#ffb4ad}
+.fbX{margin-top:6px}
+</style>
+<section id="play" class="scr">
+  <div class="bar">
+    <button class="ic" id="homeBtn" aria-label="Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></button>
+    <div class="pill" id="qnum"></div>
+    <div id="hearts"></div>
+    <div class="pill" id="score"></div>
+  </div>
+  <div class="card">
+    <div class="top">
+      <span class="tag" id="tag"></span>
+      <svg id="tmr" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#e3e7fb" stroke-width="5"/><circle id="tmrc" cx="22" cy="22" r="18" fill="none" stroke="#1a2a8c" stroke-width="5" stroke-linecap="round" stroke-dasharray="113.1" transform="rotate(-90 22 22)"/><text id="tmrt" x="22" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#1b1f3b"></text></svg>
+    </div>
+    <div class="qt" id="qt"></div>
+    <div class="figw" id="fig"></div>
+    <button class="say" id="say"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Listen</button>
+  </div>
+  <div class="opts" id="opts"></div>
+  <div class="tools"><button class="tool" id="ff">50:50</button><button class="tool alt" id="tgPlay"></button><button class="tool alt" id="skip"></button></div>
+  <div class="fb" id="fb" hidden><div class="fbT" id="fbT"></div><div class="fbX" id="fbX"></div><button class="big" id="next"></button></div>
+</section>
+
+<style>
+.endh{font-size:clamp(30px,8.5vw,42px);line-height:1.08;color:var(--gold);text-align:center;margin:8px 0 4px;font-weight:800}
+.ends{text-align:center;font-size:21px;font-weight:700;margin:6px 0}
+#stars{display:flex;justify-content:center;gap:8px;margin:10px 0}
+#stars svg{width:52px;height:52px}
+.ghost{display:block;width:100%;margin-top:12px;padding:12px;border-radius:20px;background:var(--st2);font-weight:700;font-size:19px;min-height:52px}
+.rev{margin-top:16px;background:var(--st2);border-radius:20px;padding:6px 14px}
+.rev summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.rev ol{margin:0 0 10px;padding-left:22px}
+.rev li{margin:8px 0;font-size:16px;line-height:1.35}
+.rev .vsh{width:22px;height:22px;vertical-align:-5px}
+.rev .y{color:#7dffb0;font-weight:800}.rev .n{color:#ffb4ad;font-weight:800}
+.ov{position:fixed;inset:0;background:rgba(10,18,70,.97);display:none;place-items:center;text-align:center;z-index:40;padding:24px}
+.ov.on{display:grid}
+.ov .inner{max-width:420px;width:100%}
+.ov h2{font-size:clamp(32px,9vw,44px);line-height:1.05;color:var(--gold);margin:8px 0}
+.ov p{font-size:19px}
+</style>
+<section id="end" class="scr">
+  <div class="hero"><div class="rays"></div><div id="endBell"></div></div>
+  <h2 class="endh" id="endT"></h2>
+  <p class="ends" id="endS"></p>
+  <div id="stars"></div>
+  <button class="big" id="again">Play again</button>
+  <button class="ghost" id="toHome">Home</button>
+  <details class="rev"><summary>Review the answers</summary><ol id="rev"></ol></details>
+</section>
+
+<div class="ov" id="goldOv"><div class="inner">
+  <div class="hero"><div class="rays"></div><div id="ovBell"></div></div>
+  <h2>Golden Bell question!</h2>
+  <p>Answer this one right to ring the golden bell.</p>
+  <button class="big" id="ready">I'm ready!</button>
+</div></div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+let st={level:'p',timer:true,voice:true};
+try{Object.assign(st,JSON.parse(localStorage.getItem('rcv-en')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('rcv-en',JSON.stringify(st))}catch(e){}};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const mk=(ans,c,n)=>{n=n||3;const o=[ans];for(const v of shuf(c))if(o.length<n&&v!==ans&&!o.includes(v)&&!(typeof v==='number'&&v<0))o.push(v);for(let d=1;o.length<n&&typeof ans==='number';d++)for(const v of [ans+d,ans-d])if(o.length<n&&v>=0&&!o.includes(v))o.push(v);return o};
+
+/* ---------- topics: [level, question, answer, wrong, wrong, note] (p = preschool, 6 = age 6) ---------- */
+const TH={
+animals:{n:'Animals',c:'#e0479e',g:'an',d:'animals',w:['cat','dog','duck','cow','pig','horse','lion','monkey','rabbit','sheep'],k:[
+['p','Which animal says "Meow"?','Cat','Dog','Duck','Cats say "meow".'],
+['p','Which animal has a very long neck?','Giraffe','Lion','Pig','Giraffes have the longest necks of all animals.'],
+['p','Which animal likes to eat bananas?','Monkey','Cow','Tiger','Monkeys love bananas.'],
+['p','Which animal says "Woof woof"?','Dog','Cat','Sheep','Dogs bark: "woof woof".'],
+['p','Which animal says "Moo"?','Cow','Duck','Horse','Cows say "moo".'],
+['p','Which animal has a long trunk?','Elephant','Rabbit','Frog','An elephant uses its trunk like a hand.'],
+['p','Which animal hops and has long ears?','Rabbit','Pig','Cow','Rabbits hop and have long ears.'],
+['p','Which animal says "Quack"?','Duck','Dog','Lion','Ducks say "quack".'],
+['6','Which animal is called the king of the jungle?','Lion','Monkey','Sheep','The lion is called the king of the jungle.'],
+['6','Which animal gives us wool?','Sheep','Dog','Duck','Wool for warm sweaters comes from sheep.'],
+['6','A baby cat is called a ___.','Kitten','Puppy','Calf','A baby cat is a kitten.'],
+['6','A baby dog is called a ___.','Puppy','Kitten','Chick','A baby dog is a puppy.'],
+['6','Which animal lays eggs?','Chicken','Cow','Dog','Chickens lay eggs.'],
+['6','Which animal has black and white stripes?','Zebra','Bear','Pig','Zebras have black and white stripes.'],
+['6','Which animal is very slow and carries a shell?','Snail','Horse','Rabbit','A snail moves slowly and carries its shell.']]},
+weather:{n:'Weather',c:'#2f6bff',g:'we',d:'weather words',w:['sun','rain','snow','wind','cloud','rainbow','storm'],k:[
+['p','When it is raining, what do you need?','Umbrella','Sunglasses','Ice cream','An umbrella keeps you dry.'],
+['p','The sun is shining brightly. How is the weather?','Sunny','Rainy','Snowy','When the sun shines, it is sunny.'],
+['p','What falls from the sky when it is very cold?','Snow','Juice','Sand','Snow falls when it is very cold.'],
+['p','What colorful arc can you see after the rain?','A rainbow','A moon','A star','A rainbow often comes after rain.'],
+['p','What do you wear when it is cold?','A coat','Shorts','Sandals','A coat keeps you warm.'],
+['6','What do you call a day with a lot of wind?','Windy','Sunny','Foggy','Lots of wind means it is windy.'],
+['6','Which season is the hottest?','Summer','Winter','Autumn','Summer is the hottest season.'],
+['6','In which season do leaves fall from the trees?','Autumn','Summer','Spring','Leaves fall in autumn.'],
+['6','What can you make with snow?','A snowman','A sandcastle','A kite','You can build a snowman with snow.'],
+['6','What do we see in the sky at night?','The moon','The sun','A rainbow','The moon shines at night.'],
+['6','Thunder and lightning come with a ___.','Storm','Sunny day','Rainbow','Storms bring thunder and lightning.']]},
+house:{n:'Rooms in the house',c:'#14a3c7',g:'ho',d:'rooms in a house',w:['bedroom','kitchen','bathroom','living room','garage','dining room'],k:[
+['p','Where do you sleep at night?','Bedroom','Kitchen','Bathroom','We sleep in the bedroom.'],
+['p','Where does Mom cook dinner?','Kitchen','Living room','Garden','Food is cooked in the kitchen.'],
+['p','Where do you take a bath?','Bathroom','Kitchen','Bedroom','We take a bath in the bathroom.'],
+['p','Where do you watch TV with your family?','Living room','Bathroom','Garage','The family watches TV in the living room.'],
+['p','You sleep on a ___.','Bed','Table','Sink','We sleep on a bed.'],
+['6','Where do you keep the car?','Garage','Bedroom','Kitchen','The car stays in the garage.'],
+['6','Where do we keep food cold?','Fridge','Bed','Sofa','The fridge keeps food cold.'],
+['6','What do you sit on in the living room?','Sofa','Bath','Oven','We sit on the sofa.'],
+['6','Where do you brush your teeth?','Bathroom','Garage','Garden','We brush our teeth in the bathroom.'],
+['6','What do you use to cook food?','Stove','Pillow','Towel','We cook food on the stove.']]},
+school:{n:'School things',c:'#e08a00',g:'sc',d:'school things',w:['pencil','ruler','eraser','book','crayon','scissors','glue'],k:[
+['p','What do you use to write in your notebook?','Pencil','Ruler','Eraser','We write with a pencil.'],
+['p','What do you use to cut paper?','Scissors','Book','Bag','Scissors cut paper.'],
+['p','What do you use to color a picture?','Crayons','Scissors','Glue','We color with crayons.'],
+['p','What do you carry your books in?','School bag','Lunch box','Hat','Books go in a school bag.'],
+['6','What do you use to rub out a mistake?','Eraser','Ruler','Glue','An eraser rubs out mistakes.'],
+['6','What do you use to draw a straight line?','Ruler','Crayon','Bag','A ruler helps you draw straight lines.'],
+['6','What do you use to stick paper together?','Glue','Pencil','Ruler','Glue sticks paper together.'],
+['6','Who teaches you at school?','Teacher','Doctor','Pilot','A teacher teaches at school.'],
+['6','What does the teacher write on at the front of the class?','Board','Floor','Window','The teacher writes on the board.']]},
+body:{n:'Body parts',c:'#ff5a4e',g:'bo',d:'body parts',w:['eye','ear','nose','mouth','hand','foot','leg','hair'],k:[
+['p','What do you use to see things?','Eyes','Ears','Nose','We see with our eyes.'],
+['p','You have five fingers on each ___.','Hand','Foot','Leg','Each hand has five fingers.'],
+['p','What do you use to listen to music?','Ears','Mouth','Hair','We hear with our ears.'],
+['p','What do you use to smell flowers?','Nose','Hand','Foot','We smell with our nose.'],
+['p','What do you use to eat?','Mouth','Ears','Eyes','We eat with our mouth.'],
+['6','You wear shoes on your ___.','Feet','Hands','Ears','Shoes go on your feet.'],
+['6','What do you brush every morning and night?','Teeth','Knees','Elbows','Brush your teeth twice a day.'],
+['6','How many eyes do you have?','Two','One','Four','We have two eyes.'],
+['6','What do you use to walk and run?','Legs','Ears','Fingers','We walk and run with our legs.'],
+['6','Your hair grows on your ___.','Head','Knee','Hand','Hair grows on your head.']]},
+transport:{n:'Transportation',c:'#17a865',g:'tr',d:'vehicles',w:['car','bus','train','plane','bike','boat','truck'],k:[
+['p','Which vehicle flies in the sky?','Plane','Car','Bus','Planes fly in the sky.'],
+['p','Which vehicle has two wheels?','Bicycle','Car','Train','A bicycle has two wheels.'],
+['p','Which vehicle goes on water?','Boat','Bus','Bike','Boats go on water.'],
+['p','Which vehicle runs on tracks?','Train','Plane','Boat','Trains run on tracks.'],
+['6','Which big yellow vehicle takes children to school?','School bus','Fire truck','Taxi','A school bus takes children to school.'],
+['6','Which vehicle has blades on top and can fly?','Helicopter','Truck','Ship','A helicopter has spinning blades on top.'],
+['6','Which traffic light means STOP?','Red','Green','Blue','Red means stop.'],
+['6','Which traffic light means GO?','Green','Red','Purple','Green means go.'],
+['6','What do you wear on your head when you ride a bike?','Helmet','Scarf','Glasses','A helmet keeps your head safe.']]},
+food:{n:'Food',c:'#8e5bd6',g:'fo',d:'food',w:['apple','banana','bread','rice','milk','egg','cake','cheese'],k:[
+['p','Which fruit is yellow and long?','Banana','Apple','Grapes','Bananas are yellow and long.'],
+['p','Rabbits love to eat this orange vegetable. What is it?','Carrot','Tomato','Potato','Rabbits love carrots.'],
+['p','What do you drink that comes from cows?','Milk','Juice','Water','Milk comes from cows.'],
+['p','Which fruit is red and grows on trees?','Apple','Banana','Carrot','Apples grow on trees.'],
+['p','What do chickens lay?','Eggs','Apples','Bread','Chickens lay eggs.'],
+['6','Which fruit is yellow and sour?','Lemon','Apple','Strawberry','Lemons are yellow and sour.'],
+['6','What do we eat at a birthday party, with candles on top?','Cake','Soup','Rice','Birthday cake has candles.'],
+['6','Which one is a vegetable?','Broccoli','Candy','Cookie','Broccoli is a green vegetable.'],
+['6','Which food is the healthiest snack?','An apple','A lollipop','A soda','Fruit is a healthy snack.'],
+['6','Which fruit is green outside and red inside?','Watermelon','Banana','Orange','A watermelon is green outside and red inside.']]},
+toys:{n:'Toys',c:'#c97800',g:'to',d:'toys',w:['ball','doll','kite','teddy bear','robot','blocks','puzzle','yo-yo'],k:[
+['p','Which toy is round and you can bounce it?','Ball','Doll','Kite','A ball is round and bouncy.'],
+['p','You fly this toy in the sky when it is windy.','Kite','Teddy bear','Robot','Kites fly on windy days.'],
+['p','Which toy is soft and looks like a bear?','Teddy bear','Ball','Puzzle','A teddy bear is soft and cuddly.'],
+['6','You build towers with ___.','Blocks','Kites','Balls','We stack blocks to build towers.'],
+['6','Which toy goes up and down on a string?','Yo-yo','Doll','Puzzle','A yo-yo goes up and down on a string.'],
+['6','Which toy has many pieces that fit together to make a picture?','Puzzle','Kite','Ball','Puzzle pieces fit together.'],
+['6','Where do you play on a slide and swings?','Playground','Kitchen','Bathroom','Slides and swings are at the playground.'],
+['6','Which toy can walk and talk with batteries?','Robot','Kite','Ball','A toy robot runs on batteries.']]},
+sea:{n:'Sea animals',c:'#0e8f8f',g:'an',d:'sea animals',w:['fish','shark','whale','octopus','crab','dolphin','starfish'],k:[
+['p','Which sea animal has eight arms?','Octopus','Shark','Whale','An octopus has eight arms.'],
+['p','Which animal is the biggest in the ocean?','Whale','Crab','Seahorse','Whales are the biggest sea animals.'],
+['p','Which sea animal is shaped like a star?','Starfish','Shark','Dolphin','A starfish looks like a star.'],
+['6','Which sea animal walks sideways?','Crab','Whale','Fish','Crabs walk sideways.'],
+['6','Which sea animal is very smart and loves to jump?','Dolphin','Crab','Starfish','Dolphins are smart and love to jump.'],
+['6','Which sea animal carries a shell on its back?','Turtle','Shark','Octopus','A sea turtle has a shell.'],
+['6','Which sea animal has very sharp teeth?','Shark','Seahorse','Starfish','Sharks have sharp teeth.'],
+['6','Fish breathe underwater with their ___.','Gills','Noses','Ears','Fish breathe with gills.']]},
+clothes:{n:'Clothes',c:'#d94f8a',g:'cl',d:'clothes',w:['hat','shirt','pants','dress','socks','shoes','coat','scarf'],k:[
+['p','What do you wear on your feet before putting on shoes?','Socks','Hat','Gloves','Socks go on before shoes.'],
+['p','What do you wear on your head when it is sunny?','Hat','Scarf','Pants','A hat keeps the sun off your head.'],
+['p','What do you wear on your hands when it is cold?','Gloves','Socks','Shorts','Gloves keep your hands warm.'],
+['6','What do you wear around your neck when it is cold?','Scarf','Belt','Shoes','A scarf goes around your neck.'],
+['6','What do you wear to sleep?','Pajamas','Coat','Boots','We wear pajamas to bed.'],
+['6','What do you wear when you go swimming?','Swimsuit','Coat','Scarf','We wear a swimsuit to swim.'],
+['6','What do you wear on rainy days to keep your feet dry?','Rain boots','Sandals','Slippers','Rain boots keep your feet dry.']]},
+numbers:{n:'Numbers',c:'#3b5bdb',g:'nu',d:'numbers',w:['one','two','three','four','five','six','seven'],k:[
+['p','What number comes after nine?','Ten','Eight','Eleven','Nine, then ten.'],
+['p','How many legs does a dog have?','Four','Two','Six','A dog has four legs.'],
+['p','Two plus three equals ___.','Five','Four','Six','2 + 3 = 5.'],
+['p','How many fingers are on one hand?','Five','Three','Ten','One hand has five fingers.'],
+['6','How many days are in a week?','Seven','Five','Ten','A week has seven days.'],
+['6','How many legs does a spider have?','Eight','Six','Four','Spiders have eight legs.'],
+['6','Ten minus four equals ___.','Six','Five','Seven','10 − 4 = 6.'],
+['6','How many wheels does a tricycle have?','Three','Two','Four','"Tri" means three.']]},
+jobs:{n:'Jobs',c:'#2b8a3e',g:'jo',d:'jobs',w:['doctor','teacher','farmer','chef','pilot','nurse','firefighter'],k:[
+['p','Who helps sick people at the hospital?','Doctor','Teacher','Farmer','Doctors help sick people.'],
+['p','Who puts out fires?','Firefighter','Chef','Pilot','Firefighters put out fires.'],
+['p','Who cooks food in a restaurant?','Chef','Pilot','Nurse','A chef cooks food.'],
+['6','Who flies a plane?','Pilot','Farmer','Chef','A pilot flies a plane.'],
+['6','Who grows vegetables and looks after cows?','Farmer','Dentist','Pilot','A farmer works on a farm.'],
+['6','Who looks after your teeth?','Dentist','Vet','Chef','A dentist looks after teeth.'],
+['6','Who helps sick animals?','Vet','Teacher','Pilot','A vet is an animal doctor.'],
+['6','Who brings letters to your house?','Mail carrier','Chef','Nurse','A mail carrier brings letters.']]},
+family:{n:'Family',c:'#a8590c',g:'fa',d:'family members',w:['mother','father','brother','sister','grandma','grandpa','baby'],k:[
+['p','Your mother\'s mother is your ___.','Grandmother','Aunt','Sister','Mom\'s mom is your grandmother.'],
+['p','Who is the youngest in a family?','Baby','Grandpa','Dad','A baby is the youngest.'],
+['p','Your mom and dad\'s son is your ___.','Brother','Sister','Grandma','A son of your parents is your brother.'],
+['6','Your father\'s father is your ___.','Grandfather','Uncle','Brother','Dad\'s dad is your grandfather.'],
+['6','Your mom\'s sister is your ___.','Aunt','Cousin','Grandma','Mom\'s sister is your aunt.'],
+['6','Your mom and dad\'s daughter is your ___.','Sister','Uncle','Brother','A daughter of your parents is your sister.'],
+['6','Your uncle\'s child is your ___.','Cousin','Grandpa','Sister','Your uncle\'s child is your cousin.']]}
+};
+const KQ=Object.entries(TH).flatMap(([t,T])=>T.k.map(([l,q,a,w1,w2,x])=>({t,l,q,o:[a,w1,w2],x})));
+
+/* ---------- rhymes: [word, answer, wrong, wrong, topic] ---------- */
+const RH=[['cat','Hat','Dog','Fish','animals'],['pig','Big','Cow','Duck','animals'],['dog','Frog','Bird','Bear','animals'],['bee','Tree','Ant','Bug','animals'],
+['sun','Run','Rain','Cloud','weather'],['rain','Train','Wind','Snow','weather'],['bed','Red','Blue','Green','house'],['hall','Ball','Door','Floor','house'],
+['book','Look','Pen','Bag','school'],['pen','Ten','Box','Cup','school'],['nose','Toes','Eyes','Ears','body'],['head','Bread','Hand','Foot','body'],['ear','Deer','Mouth','Face','body'],
+['car','Star','Bus','Bike','transport'],['boat','Coat','Ship','Plane','transport'],['cake','Lake','Sun','Moon','food'],['pie','Fly','Tea','Milk','food'],['rice','Ice','Soup','Meat','food'],
+['kite','Night','Doll','Car','toys'],['toy','Boy','Girl','Baby','toys'],['fish','Dish','Crab','Seal','sea'],['shark','Park','Whale','Shell','sea'],
+['sock','Clock','Shoe','Shirt','clothes'],['dress','Yes','Skirt','Pants','clothes'],['two','Blue','Red','Pink','numbers'],['eight','Gate','Nine','Five','numbers'],
+['cook','Book','Chef','Nurse','jobs'],['vet','Pet','Dog','Cat','jobs'],['dad','Sad','Mom','Son','family'],['brother','Mother','Sister','Father','family']];
+const rhQ=r=>({t:'rhyme',th:r[4],q:`Which word rhymes with <q>${r[0]}</q>?`,s:`Which word rhymes with ${r[0]}?`,o:[r[1],r[2],r[3]],x:`"${cap(r[0])}" and "${r[1]}" end with the same sound.`});
+const FAM=[['cat','hat','bat','mat','rat'],['dog','frog','log'],['pig','big','wig','dig'],['bee','tree','see','three'],['sun','run','fun','bun'],['rain','train','chain'],['bed','red','head'],['ball','wall','tall','fall'],
+['book','look','cook','hook'],['pen','ten','hen'],['car','star','jar'],['boat','coat','goat'],['cake','lake','snake','bake'],['kite','white','bite','night'],['toy','boy','joy'],['fish','dish','wish'],
+['sock','clock','rock'],['box','fox'],['bug','rug','mug','hug'],['top','hop','mop','stop'],['can','fan','man','pan','van'],['day','play','hay','say'],['king','ring','sing','swing'],['moon','spoon','noon'],
+['bear','chair','pear','hair'],['cold','gold','old'],['house','mouse'],['duck','truck','luck'],['bell','shell','well']];
+const rhGen=()=>{const [F,...O]=shuf(FAM),[w,a]=shuf(F),d=O.slice(0,2).map(f=>pk(f));
+ return {t:'rhyme',q:`Which word rhymes with <q>${w}</q>?`,s:`Which word rhymes with ${w}?`,o:[cap(a),...d.map(cap)],x:`"${cap(w)}" and "${a}" end with the same sound.`}};
+const rhAny=th=>{const pool=th?RH.filter(r=>r[4]===th):RH;return Math.random()<.5&&pool.length?rhQ(pk(pool)):rhGen()};
+
+/* ---------- odd one out ---------- */
+const oddW=th=>{const keys=Object.keys(TH);let A,B;do{A=th||pk(keys);B=pk(keys)}while(TH[A].g===TH[B].g);
+ const three=shuf(TH[A].w).slice(0,3).map(cap),odd=cap(pk(TH[B].w));
+ return {t:'odd',th:A,four:1,q:'Which word does not belong with the others?',o:[odd,...three],x:`${three.join(', ')} are all ${TH[A].d}. "${odd}" is from a different group: ${TH[B].d}.`}};
+const INK='#1b1f3b';
+const sh=(k,x,y,s,a)=>k==='t'?`<polygon points="${x+s/2},${y} ${x+s},${y+s} ${x},${y+s}" ${a} stroke-linejoin="round"/>`:k==='c'?`<circle cx="${x+s/2}" cy="${y+s/2}" r="${s/2}" ${a}/>`:k==='d'?`<polygon points="${x+s/2},${y} ${x+s},${y+s/2} ${x+s/2},${y+s} ${x},${y+s/2}" ${a} stroke-linejoin="round"/>`:k==='h'?`<path d="M${x+s/2} ${y+s*.92}C${x-s*.1} ${y+s*.55} ${x+s*.05} ${y+s*.05} ${x+s/2} ${y+s*.3}C${x+s*.95} ${y+s*.05} ${x+s*1.1} ${y+s*.55} ${x+s/2} ${y+s*.92}z" ${a}/>`:`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="3" ${a}/>`;
+const SHN={t:'triangle',c:'circle',s:'square',d:'diamond',h:'heart'};
+const COLS=[['red','#ff5a4e'],['blue','#2f6bff'],['yellow','#ffc928'],['green','#17a865']];
+const vs=(k,c)=>({h:`<svg viewBox="0 0 40 40" class="vsh">${sh(k,4,4,32,`fill="${c[1]}" stroke="${INK}" stroke-width="1.5"`)}</svg>`,l:'',n:`${c[0]} ${SHN[k]}`});
+const oddV=()=>{const ks=shuf(Object.keys(SHN)),cs=shuf(COLS),k=ks[0],c=cs[0],byShape=Math.random()<.5,ok=byShape?ks[1]:k,oc=byShape?c:cs[1],o=vs(ok,oc);
+ return {t:'odd',four:1,q:'Which one is different?',o:[o,vs(k,c),vs(k,c),vs(k,c)],x:`Three are ${c[0]} ${SHN[k]}s. One is a ${o.n}.`}};
+/* counting */
+const ITEM=[['apples',(x,y)=>`<circle cx="${x}" cy="${y+2}" r="14" fill="#ff5a4e"/><path d="M${x} ${y-12}q2-6 8-7q-1 7-8 7" fill="#17a865"/><path d="M${x} ${y-11}v5" stroke="#7a4a1a" stroke-width="2.5"/>`],
+ ['stars',(x,y)=>{const p=[];for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,r=i%2?7:16;p.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1))}return `<polygon points="${p.join(' ')}" fill="#ffc928" stroke="#e08a00" stroke-width="1.5" stroke-linejoin="round"/>`}],
+ ['balls',(x,y)=>`<circle cx="${x}" cy="${y}" r="15" fill="#2f6bff"/><path d="M${x-15} ${y}q15 8 30 0" stroke="#fff" stroke-width="3" fill="none"/>`],
+ ['ducks',(x,y)=>`<ellipse cx="${x}" cy="${y+5}" rx="15" ry="10" fill="#ffc928"/><circle cx="${x+8}" cy="${y-6}" r="8" fill="#ffc928"/><path d="M${x+15} ${y-6}l7 2-7 3z" fill="#ff8a00"/><circle cx="${x+10}" cy="${y-8}" r="1.6" fill="${INK}"/>`]];
+const cntQ=()=>{const n=R(2,st.level==='p'?8:12),[nm,f]=pk(ITEM);let o='';for(let i=0;i<n;i++)o+=f(26+(i%5)*44,26+Math.floor(i/5)*44);
+ return {t:'numbers',q:`How many ${nm} can you count?`,fig:()=>`<svg viewBox="0 0 230 ${Math.ceil(n/5)*44+8}" class="fig" style="max-width:300px">${o}</svg>`,o:mk(n,[n+1,n-1,n+2]),x:`Count them one by one: there are ${n} ${nm}.`}};
+const NW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const numQ=()=>{const big=st.level==='6',r=Math.random();
+ if(r<.4){const n=R(1,big?18:9),af=Math.random()<.6,a=af?n+1:n-1;return {t:'numbers',q:`What number comes ${af?'after':'before'} ${n}?`,o:mk(a,[af?n-1:n+1,a+1,a-1]).map(v=>cap(NW[v])+' ('+v+')'),x:`Count: ${af?`${n}, ${a}`:`${a}, ${n}`}. The answer is ${a}.`}}
+ const sub=big&&r>.75,a=sub?R(4,10):R(1,big?6:3),b=sub?R(1,a-1):R(1,big?4:2),v=sub?a-b:a+b;
+ return {t:'numbers',q:`${cap(NW[a])} ${sub?'minus':'plus'} ${NW[b]} equals ___.`,o:mk(v,[v+1,v-1,v+2]).map(x=>cap(NW[x])),x:`${a} ${sub?'−':'+'} ${b} = ${v}.`}};
+/* homophones */
+const HOM=[['sea','the ocean','see','to look'],['two','the number 2','too','also'],['son','a boy child','sun','the star in the sky'],['eye','what you see with','I','me'],['flower','a plant bloom','flour','powder for bread'],
+['bee','an insect','be','to be'],['pear','a fruit','pair','two of something'],['night','when it is dark','knight','a soldier in armour'],['write','to put words on paper','right','correct, or not left'],
+['hear','to listen','here','this place'],['blue','a colour','blew','past of blow'],['meet','to see someone','meat','food from animals'],['one','the number 1','won','past of win'],['eight','the number 8','ate','past of eat'],
+['four','the number 4','for','meant for someone'],['deer','an animal','dear','loved'],['tail','an animal\'s tail','tale','a story'],['road','a street','rode','past of ride'],['week','7 days','weak','not strong'],
+['no','not yes','know','to understand'],['buy','to pay for','by','next to'],['bear','a big animal','bare','with nothing on'],['hole','an opening','whole','all of it'],['sail','part of a boat','sale','a low price']];
+const homQ=()=>{const H=pk(HOM),sw=Math.random()<.5,[a,am,b,bm]=sw?[H[2],H[3],H[0],H[1]]:H,d=shuf(HOM.filter(x=>x!==H)).slice(0,2).map(x=>pk([x[0],x[2]]));
+ return {t:'hom',q:`Which word sounds the same as <q>${a}</q>?`,s:`Which word sounds the same as ${a}?`,o:[b,...d],x:`"${a}" (${am}) and "${b}" (${bm}) sound the same but are spelled differently and mean different things.`}};
+
+/* ---------- Golden Bell questions ---------- */
+const GOLD={p:[
+['Which word rhymes with "star"?','Car','Moon','Sun','Star and car end with the same sound.'],
+['How many legs do two birds have?','Four','Two','Six','Each bird has 2 legs: 2 + 2 = 4.'],
+['Which one is NOT a fruit?','Carrot','Apple','Banana','A carrot is a vegetable.'],
+['Mix red and yellow paint. What color do you get?','Orange','Green','Purple','Red + yellow = orange.'],
+['Which animal sleeps all winter?','Bear','Cat','Duck','Bears sleep through the winter.'],
+['What day comes after Monday?','Tuesday','Sunday','Friday','Monday, then Tuesday.'],
+['Which shape has three sides?','Triangle','Circle','Square','A triangle has three sides.'],
+['Five plus five equals ___.','Ten','Nine','Eight','5 + 5 = 10.'],
+['What is the opposite of "big"?','Small','Tall','Long','Big and small are opposites.'],
+['A baby chicken is called a ___.','Chick','Calf','Kitten','A baby chicken is a chick.'],
+['Which animal can live in water and on land?','Frog','Cat','Horse','Frogs live in water and on land.'],
+['What do bees make?','Honey','Milk','Bread','Bees make honey.']],
+'6':[
+['Which word sounds the same as "knight"?','Night','Kite','Light','Knight and night sound the same.'],
+['Your mother\'s brother is your ___.','Uncle','Cousin','Grandpa','Mom\'s brother is your uncle.'],
+['How many months are in a year?','Twelve','Ten','Seven','A year has 12 months.'],
+['Which planet do we live on?','Earth','Mars','Jupiter','We live on planet Earth.'],
+['Which is the largest animal in the world?','Blue whale','Elephant','Giraffe','The blue whale is the biggest animal ever.'],
+['Which animal can fly and drinks milk as a baby?','Bat','Parrot','Butterfly','Bats are mammals that can fly.'],
+['What is the opposite of "early"?','Late','Fast','Slow','Early and late are opposites.'],
+['Water turns into ___ when it is very cold.','Ice','Steam','Sand','Frozen water is ice.'],
+['Which word is spelled correctly?','Elephant','Elefant','Eliphant','E-L-E-P-H-A-N-T.'],
+['How many legs do three dogs have?','Twelve','Nine','Six','4 + 4 + 4 = 12.'],
+['Which month comes after March?','April','May','February','March, then April.'],
+['How many days are in a year?','365','100','52','A year has 365 days.'],
+['Which word rhymes with "light"?','White','Lamp','Sun','Light and white end with the same sound.'],
+['Which animal changes from a caterpillar?','Butterfly','Bee','Spider','A caterpillar turns into a butterfly.']]};
+const goldQ=g=>({t:'gold',q:g[0].replace(/"([^"]+)"/,'<q>$1</q>'),s:g[0],o:[g[1],g[2],g[3]],x:g[4]});
+
+/* ---------- build a round ---------- */
+const key=q=>q.q+JSON.stringify(q.o);
+const gen=(f,n,seen)=>{const out=[];for(let g=0;out.length<n&&g<200;g++){const q=f(),k=key(q);if(seen.has(k))continue;seen.add(k);out.push(q)}return out};
+const lvlK=()=>st.level==='p'?KQ.filter(q=>q.l==='p'):KQ;
+function buildExam(){const seen=new Set();
+ if(st.level==='p')return shuf([...shuf(lvlK()).slice(0,7),...gen(()=>rhAny(),3,seen),...gen(()=>oddW(),2,seen),...gen(oddV,2,seen),...gen(cntQ,1,seen)]);
+ return shuf([...shuf(KQ.filter(q=>q.l==='6')).slice(0,4),...shuf(KQ.filter(q=>q.l==='p')).slice(0,2),...gen(()=>rhAny(),3,seen),...gen(()=>oddW(),2,seen),...gen(homQ,2,seen),...gen(numQ,1,seen),...gen(oddV,1,seen)]);}
+function buildPractice(t){const seen=new Set();
+ if(t==='rhyme')return gen(()=>rhAny(),10,seen);
+ if(t==='odd')return shuf([...gen(()=>oddW(),st.level==='p'?5:8,seen),...gen(oddV,st.level==='p'?5:2,seen)]);
+ if(t==='hom')return gen(homQ,10,seen);
+ if(t==='gold')return shuf(GOLD[st.level]).slice(0,10).map(goldQ);
+ const k=shuf(lvlK().filter(q=>q.t===t)),r=shuf(RH.filter(x=>x[4]===t)).slice(0,2).map(rhQ),od=gen(()=>oddW(t),2,seen),ex=t==='numbers'?[...gen(cntQ,2,seen),...gen(numQ,2,seen)]:[];
+ return shuf([...k.slice(0,10-r.length-od.length-ex.length),...r,...od,...ex]);}
+
+/* ---------- sound ---------- */
+let ac=null;
+const A=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac};
+const tone=(f,d,v,type,at)=>{const a=A();if(!a)return;const t=a.currentTime+(at||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)};
+const bell=(f,at,d)=>{d=d||1.4;[[1,.22],[2.76,.08],[5.4,.035],[.5,.07]].forEach(([m,v])=>tone(f*m,m>2?d*.5:d,v,'sine',at))};
+const ding=()=>{bell(1046,0);bell(1318,.13)};
+const buzz=()=>{tone(220,.25,.15,'triangle');tone(165,.35,.15,'triangle',.18)};
+const bigBell=()=>[0,.55,1.1,1.65,2.2].forEach((t,i)=>bell(i%2?784:659,t,2.2));
+const tickS=()=>tone(1500,.05,.07,'square');
+
+/* ---------- speech ---------- */
+const plain=s=>String(s).replace(/<[^>]+>/g,'').replace(/___/g,' blank ');
+const speak=()=>{if(!('speechSynthesis' in window)||!G)return;try{speechSynthesis.cancel();const q=cur();
+ const opts=G.ord.filter(i=>!G.gone.includes(i)).map(i=>{const o=q.o[i],L='ABCD'[G.ord.indexOf(i)];return typeof o==='object'?L:L+', '+o}).join('. ');
+ const u=new SpeechSynthesisUtterance(plain(q.s||q.q)+'. '+opts);u.lang='en-US';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/^en[-_]US/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+
+const confetti=n=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=['#ffc928','#ff5a4e','#fff','#4fd1ff','#7dffb0'];
+ for(let i=0;i<n;i++){const d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';d.style.setProperty('--x',(Math.random()*140-70)+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}};
+
+/* ---------- game ---------- */
+const TAGS={rhyme:['Rhyming words','#ff5a4e'],odd:['Odd one out','#2f6bff'],hom:['Sounds the same','#8e5bd6'],gold:['Golden Bell','#c97800']};
+const tagOf=q=>TAGS[q.t]||[TH[q.t].n,TH[q.t].c];
+const fmt=o=>typeof o==='object'?o.h+(o.l?`<span>${o.l}</span>`:''):`<span>${o}</span>`;
+const ansTxt=o=>typeof o==='object'?o.h.replace('class="vsh"','class="vsh"')+' '+o.n:o;
+let G=null,tm=null,tEnd=0,lastS=0;
+const DUR=30,C=113.1;
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2A5.4 5.4 0 0 1 12 6.2a5.4 5.4 0 0 1 9.6 5.6C19.5 16.4 12 21 12 21z" fill="F"/></svg>';
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" fill="F" stroke="#e08a00" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+const CLK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>SL</svg>';
+const SKP='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l8 7-8 7zM16 5v14"/></svg>';
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
+const cur=()=>G.inGold?G.goldQ:G.list[G.i];
+const bellClone=()=>$('#bellSvg').outerHTML.replace('id="bellSvg"','');
+
+function start(mode,topic){hush();
+ const list=mode==='exam'?buildExam():buildPractice(topic);
+ G={mode,topic,list,i:0,score:0,hearts:mode==='exam'?3:0,ff:mode==='exam',rev:[],inGold:false,goldQ:goldQ(pk(GOLD[st.level]))};
+ show('play');renderQ();}
+function renderHearts(){$('#hearts').innerHTML=G.mode==='exam'&&!G.inGold?[0,1,2].map(i=>HEART.replace('F',i<G.hearts?'#ff5a4e':'#3a4aa8')).join(''):'';$('#score').innerHTML=STAR.replace('F','#ffc928').replace('<svg','<svg width="18" height="18" style="vertical-align:-3px"')+' '+G.score}
+function tools(){$('#tgPlay').innerHTML=CLK.replace('SL',st.timer?'<path d="M3 3l18 18"/>':'')+(st.timer?'Timer off':'Timer on');$('#skip').innerHTML=SKP+'Skip';$('#skip').hidden=!!(G&&(G.ans||G.inGold))}
+function renderQ(){
+ const q=cur();G.ord=shuf(q.o.map((_,i)=>i));G.ans=false;G.gone=[];
+ $('#app').classList.toggle('gold',G.inGold);
+ $('#qnum').textContent=G.inGold?'★':(G.i+1)+' / '+G.list.length;
+ const [tn,tc]=tagOf(q);$('#tag').textContent=tn;$('#tag').style.background=tc;
+ $('#qt').innerHTML=q.q;$('#fig').innerHTML=q.fig?q.fig():'';
+ $('#opts').classList.toggle('four',q.o.length===4);
+ $('#opts').innerHTML=G.ord.map((oi,p)=>`<button class="opt" data-p="${p}"><b>${'ABCD'[p]}</b>${fmt(q.o[oi])}</button>`).join('');
+ $('#ff').hidden=!(G.ff&&!G.inGold);$('#fb').hidden=true;
+ renderHearts();startTimer();tools();
+ if(st.voice)speak();}
+function choose(p){
+ if(G.ans)return;G.ans=true;stopTimer();
+ const q=cur(),cp=G.ord.indexOf(0),good=p===cp;
+ document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===cp)b.classList.add('ok');else if(i===p)b.classList.add('bad')});
+ if(good){G.score++;ding();confetti(G.inGold?40:16)}else{buzz();if(G.mode==='exam'&&!G.inGold)G.hearts--}
+ G.lastGood=good;$('#ff').hidden=true;G.rev.push({q,good});
+ const fb=$('#fb');fb.className='fb '+(good?'good':'bad');
+ $('#fbT').textContent=good?pk(['Correct!','Great job!','Well done!','Super!']):p<0?"Time's up!":'Not quite';
+ $('#fbX').innerHTML=(good?'':`<b>Answer: ${ansTxt(q.o[0])}</b><br>`)+(q.x||'');
+ const last=G.inGold||(G.mode==='exam'&&G.hearts<=0)||(G.mode==='practice'&&G.i===G.list.length-1);
+ $('#next').textContent=last?'See results':'Next question';
+ fb.hidden=false;renderHearts();tools();
+ setTimeout(()=>fb.scrollIntoView({behavior:'smooth',block:'nearest'}),60);}
+function next(){hush();
+ if(G.inGold)return end(G.lastGood?'win':'close');
+ if(G.mode==='exam'&&G.hearts<=0)return end('out');
+ G.i++;
+ if(G.i<G.list.length){renderQ();scrollTo(0,0);return}
+ if(G.mode==='exam'){$('#ovBell').innerHTML=bellClone();$('#goldOv').classList.add('on');$('#ovBell svg').classList.add('ring');bigBell();return}
+ end('done');}
+const ENDT={win:'You rang the Golden Bell!',close:'So close to the Golden Bell!',out:'Out of hearts. Try again!',done:'Practice complete!'};
+function end(kind){
+ stopTimer();hush();show('end');$('#app').classList.remove('gold');
+ const total=G.list.length+(G.inGold?1:0),r=G.score/total,n=kind==='win'?3:r>=.8?3:r>=.5?2:1;
+ $('#endT').textContent=ENDT[kind];$('#endS').textContent=`Correct answers: ${G.score} / ${total}`;
+ $('#stars').innerHTML=[0,1,2].map(i=>STAR.replace('F',i<n?'#ffc928':'#3a4aa8')).join('');
+ $('#endBell').innerHTML=bellClone();
+ if(kind==='win'){$('#endBell svg').classList.add('ring');bigBell();confetti(90)}
+ $('#rev').innerHTML=G.rev.map(e=>`<li><span class="${e.good?'y':'n'}">${e.good?'✓':e.skip?'–':'✗'}</span> ${e.skip?'<i>(skipped)</i> ':''}${e.q.q} → <b>${ansTxt(e.q.o[0])}</b></li>`).join('');}
+function startTimer(){stopTimer();$('#tmr').style.display=st.timer?'':'none';if(!st.timer)return;tEnd=Date.now()+DUR*1000;lastS=DUR+1;tm=setInterval(tick,100);tick()}
+function tick(){const rem=Math.max(0,(tEnd-Date.now())/1000),s=Math.ceil(rem),c=$('#tmrc');
+ c.style.strokeDashoffset=C*(1-rem/DUR);c.style.stroke=rem<=5?'#ff5a4e':'#1a2a8c';$('#tmrt').textContent=s;
+ if(s!==lastS){if(s<=5&&s>0)tickS();lastS=s}
+ if(rem<=0){stopTimer();choose(-1)}}
+function stopTimer(){clearInterval(tm)}
+function fifty(){if(!G.ff||G.ans)return;G.ff=false;$('#ff').hidden=true;
+ const q=cur(),wrong=shuf(G.ord.filter(i=>i!==0)).slice(0,q.o.length>=4?2:1);G.gone=wrong;
+ wrong.forEach(i=>{const b=document.querySelectorAll('.opt')[G.ord.indexOf(i)];b.classList.add('gone');b.disabled=true});
+ tone(660,.15,.15,'triangle');tone(880,.2,.15,'triangle',.1);}
+function togTimer(){st.timer=!st.timer;save();sync();if(G&&!G.ans){if(st.timer)startTimer();else{stopTimer();$('#tmr').style.display='none'}}tools()}
+function skip(){if(!G||G.ans||G.inGold)return;G.ans=true;stopTimer();hush();G.rev.push({q:cur(),good:false,skip:true});next()}
+function sync(){document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.level));$('#tgT').setAttribute('aria-pressed',st.timer);$('#tgV').setAttribute('aria-pressed',st.voice)}
+
+$('#chips').innerHTML=Object.entries(TH).map(([k,T])=>`<button class="chip" data-t="${k}"><i style="background:${T.c}"></i>${T.n}</button>`).join('');
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.level=b.dataset.v;save();sync()});
+$('#tgT').addEventListener('click',()=>{st.timer=!st.timer;save();sync()});
+$('#tgV').addEventListener('click',()=>{st.voice=!st.voice;save();sync()});
+$('#startBtn').addEventListener('click',()=>{A();start('exam')});
+document.querySelectorAll('#chips,#chips2').forEach(el=>el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;A();start('practice',b.dataset.t)}));
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.p)});
+$('#next').addEventListener('click',next);
+$('#ff').addEventListener('click',fifty);
+$('#tgPlay').addEventListener('click',togTimer);
+$('#skip').addEventListener('click',skip);
+$('#say').addEventListener('click',speak);
+$('#homeBtn').addEventListener('click',()=>{stopTimer();hush();$('#app').classList.remove('gold');show('home')});
+$('#toHome').addEventListener('click',()=>show('home'));
+$('#again').addEventListener('click',()=>start(G.mode,G.topic));
+$('#ready').addEventListener('click',()=>{$('#goldOv').classList.remove('on');G.inGold=true;renderQ();scrollTo(0,0)});
+document.addEventListener('keydown',e=>{if(!$('#play').classList.contains('on')||!G)return;const k='abcd'.indexOf(e.key.toLowerCase());if(k>=0&&!G.ans){const b=document.querySelectorAll('.opt')[k];if(b&&!b.disabled)choose(k)}else if(e.key==='Enter'&&G.ans&&!$('#fb').hidden)next()});
+try{speechSynthesis.getVoices()}catch(e){}
+sync();
+})();
+</script>
+</body>
+</html>
