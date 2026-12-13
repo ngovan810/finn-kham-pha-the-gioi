@@ -15,8 +15,11 @@ h1{font-size:21px;margin:0;flex:1}
 .seg button,.pics button{font:inherit;font-weight:800;border:0;border-radius:16px;background:#fff;color:#6b21a8;box-shadow:0 4px 0 rgba(107,33,168,.3)}
 .seg button{flex:1;font-size:16px;padding:8px 4px}
 .seg button.on{background:#a855f7;color:#fff;box-shadow:0 4px 0 #6b21a8}
-.pics{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
-.pics button{font-size:28px;min-width:56px;height:52px}
+.pics{display:flex;gap:6px;padding-bottom:6px}
+.pics #picCur{flex:1;font-size:19px;height:52px;display:flex;align-items:center;justify-content:center;gap:8px}.pics #picCur span{font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.box .grid button{color:#3b0764;width:auto;margin:0;font:inherit;font-size:34px;border:0;border-radius:16px;background:#f5f3ff;box-shadow:0 3px 0 #ddd6fe;padding:6px 0 2px;line-height:1.1}.box .grid button small{display:block;font-size:11px;font-weight:800;color:#6b21a8}.box .grid button.on{background:#fde047}
+.box.wide{width:min(92vw,420px);max-height:86vh;overflow:auto}
+.pics button{font-size:24px;min-width:52px;height:52px}
 .pics button.on{background:#fde047;box-shadow:0 4px 0 #ca8a04}
 #board{position:relative;margin:6px auto 0;border-radius:18px;background:rgba(255,255,255,.55);border:4px dashed rgba(107,33,168,.45);overflow:hidden}
 #ghost{position:absolute;inset:0;opacity:.18;background-size:100% 100%}
@@ -38,9 +41,10 @@ h1{font-size:21px;margin:0;flex:1}
 <div class="wrap">
  <div class="top"><a class="back" href="../#tro-choi">⬅ 🌍</a><h1>🧩 Ghép hình</h1></div>
  <div class="seg" id="seg"><button data-n="2">Dễ · 4 mảnh</button><button data-n="3">Vừa · 9 mảnh</button><button data-n="4">Khó · 16 mảnh</button></div>
- <div class="pics" id="pics"></div>
+ <div class="pics"><button id="picPrev">◀</button><button id="picCur"></button><button id="picNext">▶</button></div>
  <div id="board"><div id="ghost"></div></div>
  <div id="tray"></div>
+ <div class="ov" id="pov"><div class="box wide"><h2 style="font-size:24px">🖼️ Chọn tranh</h2><div class="grid" id="pics"></div><button id="povX" style="background:#a855f7;box-shadow:0 5px 0 #6b21a8">Đóng</button></div></div>
  <div class="ov" id="ov"><div class="box"><h2>🎉 Giỏi quá!</h2><p id="ovP">Bé ghép xong rồi!</p><button id="again">🧩 Hình tiếp theo</button></div></div>
 </div>
 <script>
@@ -121,8 +125,8 @@ const PICS=[
 ];
 let N=+(localStorage.getItem('pz-n')||2),P=0,img='',bs=0,pieces=[],placed=0;
 const bc=document.createElement('canvas');bc.width=bc.height=SC;
-$('#pics').innerHTML=PICS.map((p,i)=>`<button data-i="${i}" aria-label="${p.n}">${p.e}</button>`).join('');
-function sync(){document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',+b.dataset.n===N));document.querySelectorAll('#pics button').forEach(b=>b.classList.toggle('on',+b.dataset.i===P))}
+$('#pics').innerHTML=PICS.map((p,i)=>`<button data-i="${i}" aria-label="${p.n}">${p.e}<small>${p.n}</small></button>`).join('');
+function sync(){document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',+b.dataset.n===N));document.querySelectorAll('#pics button').forEach(b=>b.classList.toggle('on',+b.dataset.i===P));$('#picCur').innerHTML=`<span>${PICS[P].e}</span>${PICS[P].n} · ${P+1}/${PICS.length} ▼`}
 function layout(){const w=$('.wrap').clientWidth-24,h=$('.wrap').clientHeight;bs=Math.floor(Math.min(w,h*.48,460));const b=$('#board');b.style.width=b.style.height=(bs+8)+'px'}
 function fillPlain(x){const c=SC/4,R=rnd(P*31+5),deco=['🐦','🦋','🌼','⭐','🐞','🍀','🌸','🐝'];
  for(let j=0;j<4;j++)for(let i=0;i<4;i++){const d=x.getImageData(i*c+10,j*c+10,c-20,c-20).data;let m=[0,0,0],v=0,n=0;
@@ -153,7 +157,9 @@ function win(){[523,659,784,1046].forEach((f,k)=>tone(f,.25,.14,k*.12));say('Gi�
  const c=['#f43f5e','#facc15','#22c55e','#3b82f6','#a855f7'];for(let i=0;i<70;i++){const d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];d.style.animationDuration=(1.5+Math.random()*1.5)+'s';d.style.setProperty('--x',(Math.random()*140-70)+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
  setTimeout(()=>$('#ov').classList.add('on'),700)}
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;N=+b.dataset.n;localStorage.setItem('pz-n',N);build()});
-$('#pics').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P=+b.dataset.i;build()});
+$('#pics').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P=+b.dataset.i;$('#pov').classList.remove('on');build()});
+$('#picCur').addEventListener('click',()=>$('#pov').classList.add('on'));$('#povX').addEventListener('click',()=>$('#pov').classList.remove('on'));
+$('#picPrev').addEventListener('click',()=>{P=(P+PICS.length-1)%PICS.length;build()});$('#picNext').addEventListener('click',()=>{P=(P+1)%PICS.length;build()});
 $('#again').addEventListener('click',()=>{$('#ov').classList.remove('on');P=(P+1)%PICS.length;build()});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,250)});
 requestAnimationFrame(build);
