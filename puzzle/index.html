@@ -53,6 +53,18 @@ const say=t=>{try{const ss=speechSynthesis;if(ss.speaking)ss.cancel();const u=ne
 const SC=600;
 function sky(x,top,bot){const g=x.createLinearGradient(0,0,0,SC);g.addColorStop(0,top);g.addColorStop(1,bot);x.fillStyle=g;x.fillRect(0,0,SC,SC)}
 const circ=(x,cx,cy,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()};
+/* cảnh nhiều vật: nền chéo + 16 vật rải đều trên lưới 4x4 để mảnh nào cũng khác nhau */
+const EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+const rnd=sd=>()=>(sd=(sd*16807)%2147483647)/2147483647;
+function em(x,ch,cx,cy,sz,rot){x.save();x.translate(cx,cy);if(rot)x.rotate(rot);x.font=sz+'px '+EF;x.textAlign='center';x.textBaseline='middle';x.fillText(ch,0,0);x.restore()}
+function diag(x,a,b,c){const g=x.createLinearGradient(0,0,SC,SC);g.addColorStop(0,a);if(c)g.addColorStop(.5,b);g.addColorStop(1,c||b);x.fillStyle=g;x.fillRect(0,0,SC,SC)}
+function dots(x,r,col,n,sd){const R=rnd(sd);for(let i=0;i<n;i++)circ(x,R()*SC,R()*SC,r*(.4+R()*.8),col)}
+function scatter(x,items,sd,sz){const R=rnd(sd),cell=SC/4;const it=[...items];for(let k=0;k<16;k++){const i=k%4,j=k>>2;
+  em(x,it[k%it.length],i*cell+cell/2+(R()-.5)*cell*.35,j*cell+cell/2+(R()-.5)*cell*.35,(sz||100)*(.85+R()*.3),(R()-.5)*.5)}}
+const scene=(a,b,c,items,sd,extra)=>x=>{diag(x,a,b,c);if(extra)extra(x);scatter(x,items,sd)};
+const planet=(x,cx,cy,r,c1,c2,ring)=>{const g=x.createRadialGradient(cx-r*.35,cy-r*.35,r*.1,cx,cy,r);g.addColorStop(0,c1);g.addColorStop(1,c2);
+  if(ring){x.strokeStyle='rgba(253,230,138,.85)';x.lineWidth=r*.22;x.beginPath();x.ellipse(cx,cy,r*1.7,r*.5,-.3,0,7);x.stroke()}
+  x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()};
 const PICS=[
  {e:'🏠',n:'Ngôi nhà',d:x=>{sky(x,'#7dd3fc','#e0f2fe');circ(x,500,100,60,'#facc15');x.fillStyle='#4ade80';x.fillRect(0,430,SC,170);
   x.fillStyle='#f97316';x.fillRect(150,260,300,200);x.fillStyle='#b91c1c';x.beginPath();x.moveTo(120,270);x.lineTo(300,130);x.lineTo(480,270);x.fill();
@@ -81,14 +93,43 @@ const PICS=[
  {e:'🦕',n:'Khủng long',d:x=>{sky(x,'#a7f3d0','#ecfccb');x.fillStyle='#84cc16';x.fillRect(0,470,SC,130);circ(x,520,90,46,'#fb923c');
   x.fillStyle='#16a34a';x.beginPath();x.ellipse(300,380,170,95,0,0,7);x.fill();x.beginPath();x.moveTo(400,340);x.quadraticCurveTo(470,200,440,130);x.lineTo(500,120);x.quadraticCurveTo(520,240,450,380);x.fill();
   circ(x,480,125,45,'#16a34a');circ(x,495,112,9,'#fff');circ(x,498,112,5,'#111');x.beginPath();x.moveTo(140,380);x.quadraticCurveTo(40,380,20,450);x.quadraticCurveTo(100,420,170,420);x.fill();
-  [[200,450],[260,460],[350,460],[400,450]].forEach(([a,b])=>x.fillRect(a,b,40,70));x.fillStyle='#facc15';[[200,300],[260,285],[320,282],[380,295]].forEach(([a,b])=>{x.beginPath();x.moveTo(a-20,b+10);x.lineTo(a,b-30);x.lineTo(a+20,b+10);x.fill()})}}
+  [[200,450],[260,460],[350,460],[400,450]].forEach(([a,b])=>x.fillRect(a,b,40,70));x.fillStyle='#facc15';[[200,300],[260,285],[320,282],[380,295]].forEach(([a,b])=>{x.beginPath();x.moveTo(a-20,b+10);x.lineTo(a,b-30);x.lineTo(a+20,b+10);x.fill()})}},
+
+ {e:'🪐',n:'Hệ Mặt Trời',d:x=>{diag(x,'#020617','#1e1b4b','#3b0764');dots(x,2.2,'#fff',140,7);dots(x,1.6,'#fde68a',40,9);
+  planet(x,40,60,120,'#fef08a','#f97316');
+  [[210,90,22,'#d6d3d1','#78716c'],[360,110,34,'#fde68a','#d97706'],[520,90,40,'#93c5fd','#1d4ed8'],[150,260,30,'#fca5a5','#b91c1c'],
+   [330,290,70,'#fed7aa','#c2410c'],[520,300,48,'#fef3c7','#ca8a04',1],[110,450,42,'#a5f3fc','#0891b2'],[300,470,40,'#93c5fd','#1e3a8a'],[460,470,16,'#e7e5e4','#a8a29e']]
+   .forEach(p=>planet(x,...p));circ(x,560,60,10,'#e5e7eb');
+  em(x,'🚀',230,370,70,-.6);em(x,'🛰️',430,200,56);em(x,'☄️',560,540,66);em(x,'👨‍🚀',70,560,60);em(x,'🛸',380,560,60);em(x,'🌙',250,180,46)}},
+ {e:'🐄',n:'Nông trại',d:scene('#7dd3fc','#bbf7d0','#4ade80',['🐄','🐖','🐑','🐓','🐴','🐐','🦆','🐇','🚜','🌻','🏡','🌽','🥕','🐕','🐈','🌳'],11,x=>dots(x,6,'#fef08a',40,3))},
+ {e:'🦁',n:'Sở thú',d:scene('#fde68a','#fdba74','#a3e635',['🦁','🐘','🦒','🦓','🦛','🦏','🐒','🐊','🦩','🐆','🦘','🐪','🌴','🦜','🐍','🐢'],12)},
+ {e:'🐙',n:'Đại dương',d:scene('#67e8f9','#2563eb','#1e1b4b',['🐠','🐟','🐡','🦈','🐙','🦑','🦀','🐬','🐳','🦞','🐚','🪼','🐢','🦭','🐋','🪸'],13,x=>{for(let i=0;i<40;i++){const R=rnd(i+50);x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=2;x.beginPath();x.arc(R()*SC,R()*SC,3+R()*8,0,7);x.stroke()}})},
+ {e:'🚗',n:'Xe cộ',d:scene('#e0e7ff','#c4b5fd','#f9a8d4',['🚗','🚕','🚙','🚌','🚓','🚑','🚒','🚚','🚜','🛵','🚲','✈️','🚁','🚂','⛵','🏎️'],14,x=>{x.fillStyle='rgba(71,85,105,.35)';for(let j=0;j<4;j++)x.fillRect(0,j*150+120,SC,26)})},
+ {e:'🍎',n:'Trái cây',d:scene('#fef9c3','#fecaca','#fbcfe8',['🍎','🍌','🍇','🍉','🍓','🍍','🥭','🍑','🍒','🍐','🥝','🍋','🍊','🥥','🫐','🍈'],15,x=>dots(x,10,'rgba(255,255,255,.7)',50,5))},
+ {e:'🧁',n:'Bánh kẹo',d:scene('#fbcfe8','#ddd6fe','#bae6fd',['🍰','🧁','🍩','🍪','🍭','🍬','🍫','🍦','🍨','🎂','🥞','🧇','🍮','🍯','🥨','🍿'],16,x=>dots(x,5,'#f472b6',70,8))},
+ {e:'🌷',n:'Vườn hoa',d:scene('#bae6fd','#bbf7d0','#86efac',['🌸','🌼','🌻','🌷','🌹','🌺','🦋','🐝','🐞','🐛','🐌','🍄','🌿','🍀','🪻','🐦'],17)},
+ {e:'🇻🇳',n:'Cờ các nước',d:scene('#f0f9ff','#e0e7ff','#fae8ff',['🇻🇳','🇯🇵','🇺🇸','🇫🇷','🇬🇧','🇰🇷','🇨🇳','🇧🇷','🇩🇪','🇮🇹','🇦🇺','🇨🇦','🇮🇳','🇹🇭','🇪🇸','🇲🇽'],18,x=>dots(x,4,'#c7d2fe',60,4))},
+ {e:'🦖',n:'Thời khủng long',d:scene('#fed7aa','#bef264','#65a30d',['🦖','🦕','🌋','🥚','🌴','🦴','🦎','🐊','🪨','🌿','🦕','🦖','🐢','🍃','🌋','🦴'],19)},
+ {e:'⚽',n:'Thể thao',d:scene('#bbf7d0','#a7f3d0','#5eead4',['⚽','🏀','🏈','⚾','🎾','🏐','🏓','🏸','🥊','🛹','🚴','🏊','⛸️','🎳','🥇','🏆'],20,x=>{x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=6;x.strokeRect(20,20,560,560);x.beginPath();x.arc(300,300,90,0,7);x.moveTo(300,20);x.lineTo(300,580);x.stroke()})},
+ {e:'🎸',n:'Nhạc cụ',d:scene('#fde68a','#f9a8d4','#a5b4fc',['🎸','🎹','🥁','🎺','🎷','🎻','🪗','🪘','🎤','🎧','🎼','🪇','🪈','🔔','📯','🎶'],21)},
+ {e:'🏰',n:'Lâu đài cổ tích',d:scene('#c4b5fd','#f0abfc','#fbcfe8',['🏰','👑','🐉','🧚','🦄','🧙','🛡️','💎','🌙','⭐','🍄','🐸','🧜','🎠','🪄','🌈'],22,x=>dots(x,3,'#fff',80,6))},
+ {e:'🧸',n:'Đồ chơi',d:scene('#fef3c7','#fed7aa','#fecdd3',['🧸','🪀','🪁','🎈','🎁','🧩','🚂','🪆','🎲','🛝','🤖','🎮','🏎️','🪃','🎨','🖍️'],23)},
+ {e:'⛄',n:'Mùa đông',d:scene('#e0f2fe','#bfdbfe','#f8fafc',['⛄','❄️','🎄','🦌','🐧','🧤','🧣','🎿','🛷','⛸️','🐻‍❄️','🎅','🔔','🍪','🏔️','🦉'],24,x=>dots(x,5,'#fff',90,2))},
+ {e:'🏖️',n:'Bãi biển',d:scene('#7dd3fc','#5eead4','#fde68a',['🏖️','⛱️','🦀','🐚','🌴','🍉','🩴','🕶️','🏄','🐬','⛵','🪣','🌞','🥥','🦩','🐠'],25)},
+ {e:'🐼',n:'Rừng xanh',d:scene('#d9f99d','#4ade80','#166534',['🐼','🐨','🦊','🦝','🐻','🦔','🐿️','🦉','🦌','🐺','🐗','🦡','🌲','🍄','🐸','🦜'],26)},
+ {e:'🏙️',n:'Thành phố',d:scene('#fef3c7','#fda4af','#6366f1',['🏙️','🏢','🏫','🏥','🏦','🏪','🏨','🚦','🚇','🚕','🚌','🎡','🗼','⛲','🏟️','🚲'],27)},
 ];
 let N=+(localStorage.getItem('pz-n')||2),P=0,img='',bs=0,pieces=[],placed=0;
 const bc=document.createElement('canvas');bc.width=bc.height=SC;
 $('#pics').innerHTML=PICS.map((p,i)=>`<button data-i="${i}" aria-label="${p.n}">${p.e}</button>`).join('');
 function sync(){document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',+b.dataset.n===N));document.querySelectorAll('#pics button').forEach(b=>b.classList.toggle('on',+b.dataset.i===P))}
 function layout(){const w=$('.wrap').clientWidth-24,h=$('.wrap').clientHeight;bs=Math.floor(Math.min(w,h*.48,460));const b=$('#board');b.style.width=b.style.height=(bs+8)+'px'}
-function build(){sync();layout();const x=bc.getContext('2d');x.clearRect(0,0,SC,SC);PICS[P].d(x);img=bc.toDataURL('image/jpeg',.9);
+function fillPlain(x){const c=SC/4,R=rnd(P*31+5),deco=['🐦','🦋','🌼','⭐','🐞','🍀','🌸','🐝'];
+ for(let j=0;j<4;j++)for(let i=0;i<4;i++){const d=x.getImageData(i*c+10,j*c+10,c-20,c-20).data;let m=[0,0,0],v=0,n=0;
+  for(let k=0;k<d.length;k+=64){m[0]+=d[k];m[1]+=d[k+1];m[2]+=d[k+2];n++}m=m.map(t=>t/n);
+  for(let k=0;k<d.length;k+=64)v+=Math.abs(d[k]-m[0])+Math.abs(d[k+1]-m[1])+Math.abs(d[k+2]-m[2]);
+  if(v/n<18)em(x,deco[(i+j*4+P)%deco.length],i*c+c*(.3+R()*.4),j*c+c*(.3+R()*.4),54)}}
+function build(){sync();layout();const x=bc.getContext('2d');x.clearRect(0,0,SC,SC);PICS[P].d(x);fillPlain(x);img=bc.toDataURL('image/jpeg',.9);
  $('#ghost').style.backgroundImage=`url(${img})`;document.querySelectorAll('.slot,.pc').forEach(e=>e.remove());
  const s=bs/N,b=$('#board'),tray=$('#tray'),tr=tray.getBoundingClientRect(),br=b.getBoundingClientRect(),wr=$('.wrap').getBoundingClientRect();pieces=[];placed=0;
  let ps=s;for(;ps>30;ps-=2){const pr=Math.max(1,Math.floor((tr.width-10)/(ps+6)));if(Math.ceil(N*N/pr)*(ps+6)<=tr.height-6)break}

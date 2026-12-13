@@ -565,49 +565,26 @@
           hasBomb: lvl >= 4,
           enemies: 5 + lvl
         };
-      } else if (lvl <= 30) {
-        return {
-          cols: 6, rows: 6,
-          targetBlocks: 15 + Math.floor((lvl - 11) * 0.45), // 15..23
-          maxLen: 3,
-          redirects: lvl >= 18 ? 2 : 1,
-          hasLockKey: true,
-          hasBomb: true,
-          enemies: 12 + Math.floor((lvl - 10) * 0.5)
-        };
-      } else if (lvl > 75) {
-        return {
-          cols: 8, rows: 8,
-          targetBlocks: 34 + Math.floor((lvl - 76) * 0.5), // 34..46
-          maxLen: 3,
-          redirects: lvl >= 88 ? 4 : 3,
-          hasLockKey: true,
-          hasBomb: true,
-          enemies: 38 + Math.floor((lvl - 75) * 0.7)
-        };
-      } else if (lvl > 50) {
-        return {
-          cols: 7, rows: 7,
-          targetBlocks: 29 + Math.floor((lvl - 51) * 0.3), // 29..36
-          maxLen: 3,
-          redirects: 3,
-          hasLockKey: true,
-          hasBomb: true,
-          enemies: 32 + Math.floor((lvl - 50) * 0.5)
-        };
+      } else if (lvl <= 20) {
+        return { cols: 6, rows: 6, targetBlocks: 15 + Math.floor((lvl - 11) * 0.6), maxLen: 3, redirects: lvl >= 16 ? 2 : 1, hasLockKey: true, hasBomb: true, enemies: 12 + Math.floor((lvl - 10) * 0.5), pick: 2 };
       } else {
+        // Màn 21-100: bảng to dần, kín hơn, chuỗi phụ thuộc dài (pick = số ứng viên chọn lấy cái khó nhất)
+        const t = (lvl - 21) / 79; // 0..1
+        const size = lvl <= 30 ? 7 : lvl <= 50 ? 8 : lvl <= 75 ? 9 : 10;
+        const cells = size * size;
+        const fill = 0.80 + 0.15 * t; // tỷ lệ ô có khối
         return {
-          cols: 7, rows: 7,
-          targetBlocks: 22 + Math.floor((lvl - 31) * 0.5), // 22..31
+          cols: size, rows: size,
+          targetBlocks: Math.round(cells * fill / 1.95),
           maxLen: 3,
-          redirects: 2,
-          hasLockKey: true,
-          hasBomb: true,
-          enemies: 20 + Math.floor((lvl - 30) * 0.6)
+          redirects: 2 + Math.floor(t * 4),
+          hasLockKey: true, locks: 1 + Math.floor(t * 3.5),
+          hasBomb: true, bombs: 1 + Math.floor(t * 3), bombSlack: lvl >= 60 ? 2 : 3,
+          enemies: 20 + Math.floor((lvl - 20) * 0.8),
+          pick: 3 + Math.floor(t * 9)
         };
       }
     }
-
     function generateLevel(lvl) {
       const spec = getLevelSpec(lvl);
       const { cols, rows, targetBlocks, maxLen } = spec;
@@ -633,87 +610,75 @@
       let nextId = 1;
       const maxAttempts = cols * rows * 10;
 
+      const pick = spec.pick || 1; let fails = 0;
+      const depthScore = () => { const r = solveBoard(blocks, redirects, cols, rows); if (!r.solvable) return null;
+        let mx = 0, w0 = 0; for (const k in r.waveMap) { const w = r.waveMap[k]; if (w > mx) mx = w; if (w === 0) w0++; }
+        return mx * 10 - w0 * 3 + rng(); };
+      const place = c => { const isH = c.dir === 1 || c.dir === 3; for (let i = 0; i < c.len; i++) occupied[isH ? c.y : c.y + i][isH ? c.x + i : c.x] = true; };
       for (let step = 0; step < maxAttempts && blocks.length < targetBlocks; step++) {
-        const dir = Math.floor(rng() * 4);
-        const isH = dir === 1 || dir === 3;
-        const rLen = rng();
-        const len = (maxLen >= 3 && rLen > 0.72) ? 3 : (maxLen >= 2 && rLen > 0.34) ? 2 : 1;
-
-        const maxX = isH ? cols - len : cols - 1;
-        const maxY = !isH ? rows - len : rows - 1;
-        if (maxX < 0 || maxY < 0) continue;
-
-        const gx = Math.floor(rng() * (maxX + 1));
-        const gy = Math.floor(rng() * (maxY + 1));
-
-        let fits = true;
-        for (let i = 0; i < len; i++) {
-          const cx = isH ? gx + i : gx;
-          const cy = !isH ? gy + i : gy;
-          if (occupied[cy][cx]) { fits = false; break; }
-        }
-        if (!fits) continue;
-
-        const cand = {
-          id: nextId,
-          x: gx, y: gy, len, dir,
-          colorIdx: Math.floor(rng() * 12),
-          isKey: false,
-          locked: false,
-          bomb: 0,
-          scaleX: 1, scaleY: 1,
-          bumpX: 0, bumpY: 0,
-          redFlash: 0,
-          bobOffset: rng() * 6.28
-        };
-
-        blocks.push(cand);
-        if (solveBoard(blocks, redirects, cols, rows).solvable) {
-          for (let i = 0; i < len; i++) {
-            const cx = isH ? gx + i : gx;
-            const cy = !isH ? gy + i : gy;
-            occupied[cy][cx] = true;
+        let best = null, bestS = -1e9, found = 0;
+        for (let tries = 0; tries < pick * 6 && found < pick; tries++) {
+          const dir = Math.floor(rng() * 4);
+          const isH = dir === 1 || dir === 3;
+          const rLen = rng();
+          const len = (maxLen >= 3 && rLen > 0.72) ? 3 : (maxLen >= 2 && rLen > 0.34) ? 2 : 1;
+          const maxX = isH ? cols - len : cols - 1;
+          const maxY = !isH ? rows - len : rows - 1;
+          if (maxX < 0 || maxY < 0) continue;
+          const gx = Math.floor(rng() * (maxX + 1));
+          const gy = Math.floor(rng() * (maxY + 1));
+          let fits = true;
+          for (let i = 0; i < len; i++) { if (occupied[!isH ? gy + i : gy][isH ? gx + i : gx]) { fits = false; break; } }
+          if (!fits) continue;
+          const cand = { id: nextId, x: gx, y: gy, len, dir, colorIdx: Math.floor(rng() * 12), isKey: false, locked: false, bomb: 0,
+            scaleX: 1, scaleY: 1, bumpX: 0, bumpY: 0, redFlash: 0, bobOffset: rng() * 6.28 };
+          blocks.push(cand);
+          for (const d of [dir, (dir + 2) % 4]) {
+            cand.dir = d; const sc = depthScore();
+            if (sc !== null) { found++; if (sc > bestS) { bestS = sc; best = { ...cand }; } break; }
           }
-          nextId++;
-        } else {
-          // Try opposite direction once before discarding
-          cand.dir = (dir + 2) % 4;
-          if (solveBoard(blocks, redirects, cols, rows).solvable) {
-            for (let i = 0; i < len; i++) {
-              const cx = isH ? gx + i : gx;
-              const cy = !isH ? gy + i : gy;
-              occupied[cy][cx] = true;
-            }
-            nextId++;
-          } else {
-            blocks.pop();
-          }
+          blocks.pop();
         }
+        if (best) { blocks.push(best); place(best); nextId++; fails = 0; } else if (++fails > 25) break;
       }
 
-      // 3. Assign Lock & Key (Level 3+) using wave depths
+      // 3. Assign Lock & Key: 1 chìa sớm, nhiều khối khoá ở sâu
       const { waveMap } = solveBoard(blocks, redirects, cols, rows);
       if (spec.hasLockKey && blocks.length >= 4) {
         const earlyBlocks = blocks.filter(b => (waveMap[b.id] || 0) === 0);
-        const laterBlocks = blocks.filter(b => (waveMap[b.id] || 0) >= 1);
+        const laterBlocks = blocks.filter(b => (waveMap[b.id] || 0) >= 1).sort((p, q) => waveMap[q.id] - waveMap[p.id]);
         if (earlyBlocks.length > 0 && laterBlocks.length > 0) {
-          const keyB = earlyBlocks[0];
-          const lockB = laterBlocks[laterBlocks.length - 1];
+          // chìa: khối thoát sớm nhưng chặn ít đường (chọn ngẫu nhiên trong nhóm sớm)
+          const keyB = earlyBlocks[Math.floor(rng() * earlyBlocks.length)];
           keyB.isKey = true;
-          lockB.locked = true;
-          if (!solveBoard(blocks, redirects, cols, rows).solvable) {
-            keyB.isKey = false;
-            lockB.locked = false;
+          let n = 0;
+          for (const lb of laterBlocks) {
+            if (n >= (spec.locks || 1)) break;
+            lb.locked = true;
+            if (solveBoard(blocks, redirects, cols, rows).solvable) n++; else lb.locked = false;
           }
+          if (!n) keyB.isKey = false;
         }
       }
 
-      // 4. Assign Countdown Bomb (Level 4+) on an early-solvable block
+      // 4. Countdown Bombs
       if (spec.hasBomb && blocks.length >= 5) {
-        const bombCand = blocks.find(b => !b.locked && !b.isKey && (waveMap[b.id] || 0) <= 1);
-        if (bombCand) {
-          bombCand.bomb = (waveMap[bombCand.id] || 0) + 4;
-        }
+        const wm = solveBoard(blocks, redirects, cols, rows).waveMap;
+        const cands = blocks.filter(b => !b.locked && !b.isKey && (wm[b.id] || 0) <= 2).sort((p, q) => wm[q.id] - wm[p.id]);
+        const nb = spec.bombs || 1;
+        // số khối tối thiểu phải gỡ trước khi khối bom thoát được
+        const needCount = (target) => { const rem = blocks.map(b => ({ ...b, locked: false })); let cnt = 0, guard = 0;
+          const free = (id) => { const t = rem.find(b => b.id === id); while (guard++ < 2000) { const tr = traceBlockExit(t, rem, redirects, cols, rows);
+              if (tr.exits) return;
+              let dir = t.dir, hx = t.x, hy = t.y, blkHit = null; if (dir === 1) hx = t.x + t.len - 1; if (dir === 2) hy = t.y + t.len - 1;
+              for (let k = 0; k < cols * rows + 8 && !blkHit; k++) { hx += DIRS[dir].dx; hy += DIRS[dir].dy;
+                if (hx < 0 || hy < 0 || hx >= cols || hy >= rows) break;
+                blkHit = rem.find(o => o.id !== t.id && occupies(o, hx, hy)) || null;
+                const rd = redirects.find(r => r.x === hx && r.y === hy); if (rd) dir = rd.dir; }
+              const blk = blkHit; if (!blk) return;
+              free(blk.id); rem.splice(rem.indexOf(blk), 1); cnt++; } };
+          free(target.id); return cnt; };
+        for (let i = 0; i < Math.min(nb, cands.length); i++) cands[i].bomb = needCount(cands[i]) + (spec.bombSlack || 4) + i;
       }
 
       return { cols, rows, blocks, redirects, enemies: spec.enemies };
