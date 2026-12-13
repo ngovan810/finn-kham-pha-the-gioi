@@ -202,7 +202,7 @@ main.night{background:radial-gradient(ellipse at 50% 50%,#1c2152,#0a0b22 75%)}
   </div>
  </section>
  <section class="view panel" id="learn" aria-label="Học"><h2 data-t="learnH">📚 Bé học</h2><div class="apps" id="apps"></div></section>
- <section class="view panel" id="games" aria-label="Trò chơi"><h2 data-t="gamesH">🎮 Trò chơi</h2><div class="empty"><div class="big">🧸</div><p data-t="gamesE">Sắp có trò chơi mới, bé chờ nhé!</p></div></section>
+ <section class="view panel" id="games" aria-label="Trò chơi"><h2 data-t="gamesH">🎮 Trò chơi</h2><div class="apps" id="gapps"></div></section>
  <section class="view" id="town" aria-label="Làng của bé">
   <div class="labels" id="tlabels"></div>
   <button class="pill backb" id="tback">🌍 <span data-t="tback">Quả địa cầu</span></button>
@@ -832,7 +832,7 @@ function enterTown(){location.hash='lang-cua-be'}
 
 /* ---------- chuyển tab và vòng vẽ ---------- */
 onClose=()=>{if(mode==='map')clearCountry();else{if(!S.lvl)homeSpace();shift()}};
-function show(v){closeCard();shutFinder();shutGame();mode=v==='he-mat-troi'?'space':v==='hoc'?'learn':v==='tro-choi'?'games':'map';if(mode==='learn')renderApps();
+function show(v){closeCard();shutFinder();shutGame();mode=v==='he-mat-troi'?'space':v==='hoc'?'learn':v==='tro-choi'?'games':'map';if(mode==='learn'||mode==='games')renderApps();
  if(mode==='town'&&!town){town=buildTown()}
  ['map','space','town','learn','games'].forEach(k=>$('#'+k).classList.toggle('on',mode===k));cv.style.visibility=(mode==='learn'||mode==='games')?'hidden':'';main.classList.toggle('night',mode==='space');main.classList.toggle('day',mode==='town');
  [['map','map'],['space','space'],['learn','learn'],['games','games']].forEach(([k,m])=>$('#t-'+k).setAttribute('aria-selected',mode===m));cam.fov=mode==='town'?55:40;resize();
@@ -845,8 +845,11 @@ $('#t-learn').addEventListener('click',()=>{location.hash='hoc';show('hoc')});
 $('#t-games').addEventListener('click',()=>{location.hash='tro-choi';show('tro-choi')});
 /* các ứng dụng học: thêm ứng dụng mới vào đây */
 const APPS=[{e:'🔔',bg:'linear-gradient(145deg,#ffe066,#f4a300)',vi:'Rung chuông vàng',en:'Ring the Golden Bell',sub:'English',url:location.hostname.endsWith('github.io')?'golden-bell/':'https://ngovan810.github.io/finn-kham-pha-the-gioi/golden-bell/'}];
-function renderApps(){$('#apps').innerHTML=APPS.map((a,i)=>`<${a.url?`a href="${a.url}"${a.url.startsWith('http')?' target="_blank" rel="noopener"':''}`:'button'} class="app" data-i="${i}"><span class="ico" style="background:${a.bg}">${a.e}</span><span>${LANG==='vi'?a.vi:a.en}<br><small>${a.url?a.sub:a.sub+' · '+tr('soon')}</small></span></${a.url?'a':'button'}>`).join('');
- $('#apps').querySelectorAll('button.app').forEach(b=>b.addEventListener('click',()=>{const a=APPS[b.dataset.i];caption(tr('soon')+' 🔔');speak((LANG==='vi'?a.vi:a.en)+'. '+tr('soon'))}))}
+const PG=location.hostname.endsWith('github.io')?'':'https://ngovan810.github.io/finn-kham-pha-the-gioi/';
+const GAMES=[{e:'🚌',bg:'linear-gradient(145deg,#7dd3fc,#2563eb)',vi:'Xe buýt đón khách',en:'Bus Jam',sub:'Puzzle',url:PG+'bus-jam/'}];
+function grid(sel,list){$(sel).innerHTML=list.map((a,i)=>`<${a.url?`a href="${a.url}"${a.url.startsWith('http')?' target="_blank" rel="noopener"':''}`:'button'} class="app" data-i="${i}"><span class="ico" style="background:${a.bg}">${a.e}</span><span>${LANG==='vi'?a.vi:a.en}<br><small>${a.url?a.sub:a.sub+' · '+tr('soon')}</small></span></${a.url?'a':'button'}>`).join('')}
+function renderApps(){grid('#apps',APPS);grid('#gapps',GAMES);
+ document.querySelectorAll('#apps button.app').length&&$('#apps').querySelectorAll('button.app').forEach(b=>b.addEventListener('click',()=>{const a=APPS[b.dataset.i];caption(tr('soon')+' 🔔');speak((LANG==='vi'?a.vi:a.en)+'. '+tr('soon'))}))}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 if(window.visualViewport){const fv=()=>{const f=$('#finder');if(!f)return;const r=f.getBoundingClientRect();f.style.maxHeight=Math.max(220,visualViewport.height+visualViewport.offsetTop-r.top-10)+'px'};visualViewport.addEventListener('resize',fv);visualViewport.addEventListener('scroll',fv)}
 let last=0;
@@ -855,7 +858,7 @@ function loop(t){const dt=Math.min(50,t-(last||t));last=t;
  requestAnimationFrame(loop)}
 show(location.hash.slice(1)||'the-gioi');G.to(105,15,gHome());G.anim.t=1;
 requestAnimationFrame(loop);
-function applyLang(){document.documentElement.lang=LANG;document.title=tr('title');if(mode==='learn')renderApps();
+function applyLang(){document.documentElement.lang=LANG;document.title=tr('title');if(mode==='learn'||mode==='games')renderApps();
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));
  $('#l-vi').setAttribute('aria-pressed',LANG==='vi');$('#l-en').setAttribute('aria-pressed',LANG==='en');
  legend();labelText();if(!finder.hidden)renderFinder();P.forEach(setPL);if($('#hint').style.opacity!=='0')$('#hint').textContent=tr('hint');pickVoice();
