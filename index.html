@@ -254,7 +254,7 @@ let lastCard=null;
 let voice=null;
 const pickVoice=()=>{try{const re=LANG==='vi'?/^vi/i:/^en/i;const v=speechSynthesis.getVoices().filter(x=>re.test(x.lang));voice=v.find(x=>/en-US|vi-VN/i.test(x.lang))||v[0]||null}catch(e){}};
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LANG==='vi'?'vi-VN':'en-US';if(voice)u.voice=voice;u.rate=.9;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
+let UT=null;function speak(t){try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.lang=LANG==='vi'?'vi-VN':'en-US';if(voice)u.voice=voice;u.rate=.9;u.pitch=1.1;UT=u;if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>{ss.resume();ss.speak(u)},80)}else{ss.resume();ss.speak(u)}}catch(e){}}
 let sayText='',onClose=null;
 function openCard(html,text,quiet){body.innerHTML=html;sayText=text;card.classList.remove('on');void card.offsetWidth;card.classList.add('on');card.scrollTop=0;
  $('#say').addEventListener('click',()=>speak(sayText));if(!quiet)speak(text)}
