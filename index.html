@@ -12,7 +12,7 @@
    PICTURE: cảnh 3D chiếm toàn màn hình; bé kéo để xoay, chạm để xem.
    COLOUR and TYPE: trời xanh pastel, đất màu kẹo theo châu lục; vũ trụ xanh đêm; Baloo 2.
    LAYOUT: tab trên cùng, cảnh 3D toàn màn hình, thẻ thông tin bên phải (máy to) hoặc trượt từ dưới (điện thoại). */
-:root{color-scheme:light dark;--bg:light-dark(#fff7e8,#13182b);--ink:light-dark(#1d2340,#f4f1ff);--card:light-dark(#ffffff,#1f2643);--soft:light-dark(#f1ecff,#2b3358);--acc:#ff4f79}
+:root{color-scheme:light;--bg:#fff7e8;--ink:#1d2340;--card:#ffffff;--soft:#f1ecff;--acc:#ff4f79}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -101,8 +101,8 @@ main.night{background:radial-gradient(ellipse at 50% 50%,#1c2152,#0a0b22 75%)}
 .lbl.far{font-size:16px;background:rgba(20,24,60,.75)!important;border-radius:999px;padding:2px 12px}.lbl.you{background:#ef3b3b;border-radius:999px;padding:2px 12px;text-shadow:none;font-size:16px}
 .flag.gal{background:#0a0b22;object-fit:contain}
 .lbl.dw i{font-style:normal;font-size:11px;background:#9b5de5;color:#fff;border-radius:999px;padding:0 6px;margin-left:5px;vertical-align:2px;text-shadow:none}
-.fact.dwn{background:light-dark(#efe4ff,#33285a)}
-.row.dwr{background:light-dark(#e6d8ff,#3b2f66)}
+.fact.dwn{background:#efe4ff}
+.row.dwr{background:#e6d8ff}
 .spd{position:absolute;left:12px;bottom:12px;display:flex;gap:10px;z-index:3;flex-wrap:wrap}
 .card{width:380px;position:absolute;right:0;top:0;bottom:0;box-shadow:-10px 0 30px rgba(0,0,0,.25);background:var(--card);border-left:6px solid var(--acc);padding:18px 20px 24px;overflow-y:auto;display:none;z-index:6}
 .card.on{display:block;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
@@ -119,7 +119,7 @@ main.night{background:radial-gradient(ellipse at 50% 50%,#1c2152,#0a0b22 75%)}
 .row .ic{font-size:32px;line-height:1;flex:none;width:40px;text-align:center}
 .row small{display:block;font-size:15px;opacity:.75;line-height:1.1}
 .row b{font-size:21px;line-height:1.2}
-.fact{margin-top:12px;background:light-dark(#fff1c9,#3a3420);border-radius:18px;padding:14px 16px;font-size:20px;line-height:1.4;display:flex;gap:12px;align-items:flex-start}
+.fact{margin-top:12px;background:#fff1c9;border-radius:18px;padding:14px 16px;font-size:20px;line-height:1.4;display:flex;gap:12px;align-items:flex-start}
 .fact .ic{font-size:44px;line-height:1;flex:none}
 .planetpic{width:120px;height:120px;flex:none}
 .src{font-size:13px;opacity:.6;margin-top:14px;line-height:1.3}
